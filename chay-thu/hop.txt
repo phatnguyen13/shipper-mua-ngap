@@ -1,0 +1,32 @@
+vòng 1: tờ giấy 4860 chữ
+vòng 2: tờ giấy 30024 chữ
+vòng 3: tờ giấy 35456 chữ
+Xong game **"Shipper Mùa Ngập"**, mở `index.html` rồi nhấn Enter là chơi. `node kiem_tra.mjs` báo **ĐẠT**: qua hết 3 màn, 132 bước, thua 0 lần.
+
+**Cách chơi**
+- **Máy tính:** bấm mũi tên để đi từng ô, giữ phím để chạy liên tục.
+- **Điện thoại:** vuốt một cái là xe chạy tới ngã rẽ thì dừng, giữ ngón tay thì chạy tiếp. Chạm thay cho Enter.
+- **Nước ngập:** nước lan từ miệng cống và chỉ bắt đầu dâng khi xe lăn bánh, nên bạn có thời gian coi đường trước.
+
+**Độ khó**
+
+Bản đầu máy chơi thử qua được, nhưng màn 3 quá gắt với người thật, nên mình cho nước dâng chậm lại. Theo script tính đường, nếu đi đúng đường và đều tay, bạn được phép chậm tối đa:
+
+| Màn | Mỗi bước tối đa |
+|---|---|
+| 1. Hẻm Bàn Cờ | 0,48 giây |
+| 2. Chợ Thị Nghè | 0,36 giây |
+| 3. Triều cường Bình Thạnh | 0,27 giây |
+
+Giữ phím thì xe đi 0,13 giây một ô. Đi lộn đường sẽ tốn thêm thời gian, nên bạn chơi thử rồi nói mình nếu thấy dễ hay khó quá.
+
+**Đã thử thêm:** đứng yên thì bị ngập và thua, Enter chơi lại đúng màn, giữ phím chạy được, và một cú vuốt xuống trên giả lập iPhone chạy đúng.
+
+**Chưa kiểm được**
+- **Hình ảnh:** mình chưa nhìn tận mắt, nên phần "đẹp, ra chất Sài Gòn mùa mưa" bạn cần mở lên xem. Trong game có mái tôn, mái ngói, bồn nước inox, bảng hiệu phở và cơm tấm, mưa với sấm chớp, ông shipper đội nón vàng chở thùng xanh.
+- **Điện thoại thật:** mình chỉ thử trên giả lập. Màn hình dọc thì bản đồ được xoay cho vừa; nếu xoay máy giữa chừng, bản đồ chỉ đổi chiều khi qua màn hoặc chơi lại.
+
+
+real	3m26.667s
+user	0m3.697s
+sys	0m1.114s

@@ -1,0 +1,25 @@
+Đã sửa xong trong `hinh.js`. Nhãn giờ đứng yên suốt mỗi chặng và không còn đè ô đường hay số đếm nào. `node kiem_tra.mjs` báo **ĐẠT: qua hết 3 màn, 86 bước, thua 0 lần**.
+
+**Cách sửa**
+- Nhãn chia hai dòng ("LẤY / HÀNG", "GIAO / ĐÂY"), vẫn cỡ chữ 26, nên nằm trọn trên nóc nhà gần điểm đến.
+- Chỗ đặt chỉ tính một lần cho mỗi chặng, có tránh sẵn mọi ô sẽ có số đếm trong màn đó.
+- Ông shipper được vẽ sau nhãn nên không bị nhãn che.
+
+**Kết quả quét** (mỗi 0,1 giây, từ 0 đến 60 giây, cả 6 chặng)
+
+| Chặng | Số chỗ nhãn đứng (cũ → mới) | Ô đường bị đè nặng nhất ở bản cũ | Bản mới đè đường | Bản mới đè số |
+|---|---|---|---|---|
+| Màn 1 lấy | 1 → 1 | (7,4) 71% | không | không |
+| Màn 1 giao | 1 → 1 | (11,0)–(13,0) 79% | không | không |
+| Màn 2 lấy | 1 → 1 | (14,4) 66% | không | không |
+| Màn 2 giao | 3 → 1 | (1,10)–(3,10) 79% | không | không |
+| Màn 3 lấy | 5 → 1 | (7,5) 79% | không | không |
+| Màn 3 giao | 1 → 1 | (0,2) 69% | không | không |
+
+Máy quét chạy trên bản cũ cũng bắt được các lỗi người chơi đã báo.
+
+**Đổi kèm theo, bạn nên biết**
+- Khi xe chạy sát nhãn, xe sẽ đè lên một phần chữ trong lúc đó.
+- Vì xe được vẽ sau cùng trong cảnh, nó giờ nằm trên dây điện và không bị lớp tối ở rìa màn hình hay chớp sấm phủ lên.
+
+Tôi chưa xem hình bằng mắt. Ở màn 390px, chữ 26 thu còn khoảng 14px, nên nhờ người chơi thử nhìn lại trên điện thoại xem nhãn hai dòng đã dễ đọc chưa.

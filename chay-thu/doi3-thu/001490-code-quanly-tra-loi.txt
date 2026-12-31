@@ -1,0 +1,5 @@
+Kết quả lượt mới nhất vẫn đạt: `node kiem_tra.mjs` qua 3 màn (124 bước, thua 0 lần), các bài thử phím và vuốt đúng như tôi đã báo, không có lỗi trang.
+
+Có một số cần cập nhật: đứng yên ở màn 1 giờ thua sau khoảng **19,5 giây**, không còn là 26 giây. Vẫn đúng lý do `ketDuong` và Enter chơi lại được. Tôi đoán man đã chỉnh lịch nước dâng trong `man.js`, nhưng chưa mở file để xác nhận.
+
+`pointercancel` cũng không xuất hiện ở hai lượt thử này, kể cả trên bản gốc. Bạn nên vuốt thử vài cái liên tiếp trên điện thoại thật.

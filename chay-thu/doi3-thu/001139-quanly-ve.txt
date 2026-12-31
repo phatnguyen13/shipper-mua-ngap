@@ -1,0 +1,18 @@
+Làm tiếp việc sửa hinh.js (thư mục …/doi3/game). Lượt trước bị lỗi giữa chừng nên file có thể đang dở: đọc lại và kiểm tra cú pháp (node --check hinh.js) trước, chỗ nào xong rồi thì giữ, chỗ dở thì làm nốt. Sửa từng phần nhỏ, mỗi phần xong kiểm tra cú pháp để file luôn chạy được.
+
+Dự án: game web "Shipper Mùa Ngập", shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống. Chỉ sửa hinh.js. Cùng lúc code đang sửa index.html/game.js, man đang sửa man.js.
+
+PHẦN RÁP
+window.HINH = { ve(ctx, s, t) }, canvas 800x560, ô 40px.
+s = { manHinh: 'batDau'|'choi'|'xongMan'|'thua'|'thang', tuLuc, man, tenMan, ban, sapNgap, shipper: {x, y, huong, dangChay}, coHang, thoiGian }
+Mới thêm (code được giao y như vầy):
+  s.lyDo: 'ngap' | 'ketDuong' | null
+  s.tiLe: bề rộng canvas hiển thị (CSS px) chia cho 800
+Thiếu hai trường mới thì vẫn phải chạy như cũ (lyDo coi là 'ngap', tiLe là 1).
+
+CẦN SỬA
+1. Thua do 'ketDuong' (người chơi có thể chưa chạm nước): hiện "Hết đường! Nước chặn hết lối rồi" kèm "Nhấn Enter hoặc chạm để chơi lại", không ghi "Chết máy".
+2. Điện thoại cầm dọc (tiLe khoảng 0,49): chữ thanh thông tin và nhãn "LẤY HÀNG" chỉ còn chừng 5-7px. Khi tiLe nhỏ thì phóng chữ lên (ít nhất khoảng 11px trên màn thật), rút gọn câu nếu cần. Chữ không đè nhau, thanh thông tin vẫn nằm gọn ở dòng 0, không che đường. Các bảng bắt đầu/thua/xong/thắng cũng phải đọc được.
+3. Khách quá chìm (hình người nhỏ màu tím, không nhãn lúc chưa có hàng): làm nổi ngang chỗ lấy hàng và luôn có nhãn "KHÁCH"; mũi tên chỉ đích vẫn cho biết đang cần tới đâu.
+
+Chụp và XEM hình ở tiLe 0,49 và 1 cho các trạng thái, gồm cả lúc đã lấy hàng, thua 'ketDuong' và màn thắng (file thử để ở thư mục tạm khác). Chạy `node kiem_tra.mjs` (không sửa file đó), rồi báo ngắn gọn đã xong gì, chưa xong gì.

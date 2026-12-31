@@ -1,0 +1,26 @@
+Dự án: game web "Shipper Mùa Ngập", thư mục …/doi3/game
+Bạn viết hinh.js (toàn bộ hình và hiệu ứng). Người khác viết index.html, game.js (luật) và man.js (bản đồ) cùng lúc. Bạn không thấy bài của họ, nên làm đúng phần ráp. Chỉ viết hinh.js.
+
+YÊU CẦU CỦA CHỦ: shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống. Phải ĐẸP, nhìn vô là biết Sài Gòn mùa mưa: nhà cửa (nhà ống, mái tôn, bồn nước inox, bảng hiệu tiếng Việt, cây, dù quán cóc...), đường, mưa rơi, ông shipper có nón bảo hiểm với thùng hàng. Mượt, có chuyển động. Không thư viện, không tải gì trên mạng (không ảnh, không font ngoài), vẽ hết bằng canvas 2D. File kiem_tra.mjs trong thư mục: đọc để khỏi làm hỏng, KHÔNG sửa.
+
+PHẦN RÁP
+Script thường (không module), nạp sau man.js, trước game.js. Đặt window.HINH = { ve(ctx, s, t) }. game.js gọi mỗi khung hình, t = ms từ performance.now(). Canvas 800x560, lưới 20 cột x 14 dòng, ô 40px. ve() phải vẽ TẤT CẢ: bản đồ, shipper, mưa, thanh thông tin, các màn hình. Đừng đụng DOM lúc nạp file; nếu cần canvas phụ để cache thì tạo trong ve() và phải chạy được cả khi không tạo được.
+  s = {
+    manHinh: 'batDau' | 'choi' | 'xongMan' | 'thua' | 'thang',
+    tuLuc: ms kể từ khi manHinh đổi,
+    man: 1..3, tenMan: string,
+    ban: 14 chuỗi 20 ký tự: '#' không đi được (nhà cửa), '.' đường, '~' đường đang ngập, 'H' chỗ lấy hàng, 'K' khách,
+    sapNgap: [[x,y], ...] các ô sẽ ngập trong khoảng 2 giây tới (phải cảnh báo rõ để người chơi tính đường),
+    shipper: {x, y (số thực, đơn vị ô, góc trên trái của ô), huong: 'len'|'xuong'|'trai'|'phai', dangChay: bool},
+    coHang: bool,
+    thoiGian: ms từ lúc màn bắt đầu
+  }
+
+CẦN CÓ
+- Đường, nước ngập phải phân biệt rõ ngay (nước có gợn sóng, giọt mưa rơi thành vòng). Ô sắp ngập nhấp nháy/nước loang.
+- H và K nổi bật; chưa có hàng thì chỉ vào H, có hàng rồi thì chỉ vào K.
+- Shipper xoay theo hướng, có nón bảo hiểm, thùng hàng (thấy rõ khi có hàng hay chưa), đèn xe, nước văng khi chạy.
+- Thanh thông tin gọn (màn, tên màn, việc đang làm) đặt ở dòng trên cùng (dòng 0 là nhà, không che đường).
+- Màn hình bắt đầu ("Nhấn Enter để bắt đầu", cách chơi: mũi tên / vuốt), xong màn, thua ("Chết máy! Nhấn Enter chơi lại"), thắng. Trên điện thoại game.js cho chạm thay Enter nên ghi thêm "hoặc chạm".
+- Vẽ đủ nhanh cho 60fps.
+Xong thì kiểm tra cú pháp, chạy thử ve() với dữ liệu giả cho đủ các manHinh (file thử để ở thư mục tạm khác), rồi báo ngắn gọn.

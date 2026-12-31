@@ -1,0 +1,2 @@
+Thư mục …/doi1/game. Thêm lý do thua vào dữ liệu gửi cho Hinh.ve: s.lyDo = 'ket' (hết đường giao hàng) hoặc 'chetmay' (vô chỗ ngập) khi manHinh là 'thua', còn lại là null. Chơi lại hay qua màn thì đặt lại null. window.game.trangThai() giữ nguyên.
+Người vẽ đang sửa hinh.js cùng lúc theo đúng tên này, bạn không đụng hinh.js. Thử cả hai kiểu thua, chạy `node kiem_tra.mjs` rồi báo.

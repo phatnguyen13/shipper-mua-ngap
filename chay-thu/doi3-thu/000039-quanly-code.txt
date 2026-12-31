@@ -1,0 +1,42 @@
+Dự án: game web "Shipper Mùa Ngập", thư mục …/doi3/game
+Bạn viết index.html và game.js (luật chơi, điều khiển). Người khác viết hinh.js (hình) và man.js (bản đồ) cùng lúc. Bạn không thấy bài của họ, nên làm đúng phần ráp bên dưới. Không viết hai file đó.
+
+YÊU CẦU CỦA CHỦ
+- Shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống, đi từng ô bằng phím mũi tên, điện thoại thì vuốt.
+- Mỗi màn: tới lấy hàng rồi chở qua cho khách. Nước dâng dần, chạy vô chỗ ngập là chết máy, thua màn đó.
+- 3 màn khó dần, màn nào cũng qua được. Xong màn tự qua màn kế. Thua thì Enter chơi lại đúng màn đó.
+- Đẹp, chạy mượt, có chuyển động.
+- Mở index.html (file://) là chơi liền, Enter để bắt đầu. Không thư viện, không tải gì trên mạng.
+- Kiểm tra bằng `node kiem_tra.mjs`. KHÔNG sửa file đó. Đọc nó trước, nó đòi gì thì theo. Nếu nó mâu thuẫn với phần ráp dưới đây thì báo rõ cho mình.
+
+PHẦN RÁP
+index.html: một <canvas id="game" width="800" height="560">, co vừa màn hình điện thoại (giữ tỉ lệ, vuốt không làm cuộn trang). Nạp script thường (không module) theo thứ tự: man.js, hinh.js, game.js.
+
+man.js đặt: window.MAN = [man1, man2, man3], mỗi phần tử:
+  { ten: "tên màn", ban: [14 chuỗi, mỗi chuỗi 20 ký tự], xuatPhat: {x, y}, ngap: [ {t: ms tính từ lúc màn bắt đầu, o: [[x,y], ...]} ] (xếp theo t tăng dần) }
+  Ký tự: '#' không đi được, '.' đường, '~' đang ngập, 'H' lấy hàng, 'K' khách. Ô H, K, xuất phát không bao giờ bị ngập.
+
+hinh.js đặt: window.HINH = { ve(ctx, s, t) }, bạn gọi mỗi khung hình (requestAnimationFrame), t = ms từ performance.now(). Nó vẽ TẤT CẢ lên canvas 800x560 (ô 40px): bản đồ, shipper, mưa, thanh thông tin, màn hình bắt đầu/thua/xong màn/thắng.
+  s = {
+    manHinh: 'batDau' | 'choi' | 'xongMan' | 'thua' | 'thang',
+    tuLuc: ms đã trôi qua kể từ khi manHinh đổi,
+    man: 1..3, tenMan: string,
+    ban: mảng chuỗi hiện tại (ô đã ngập là '~'),
+    sapNgap: [[x,y], ...] các ô sẽ ngập trong khoảng 2 giây tới,
+    shipper: {x, y (số thực, đã nội suy, đơn vị ô), huong: 'len'|'xuong'|'trai'|'phai', dangChay: bool},
+    coHang: bool,
+    thoiGian: ms từ lúc màn bắt đầu
+  }
+
+LUẬT
+- Mỗi ô đi mất 150ms. Giữ phím thì chạy liên tục, bấm lúc đang đi thì nhớ lại cho bước sau.
+- Vị trí logic đổi ngay khi bắt đầu bước, hình thì nội suy mượt.
+- Bước vô '~' hoặc nước dâng tới ô đang đứng là thua. '#' và ngoài bản đồ thì không đi.
+- Tới H thì coHang = true. Có hàng mà tới K thì xong màn, chừng 1.5 giây sau tự qua màn kế. Xong màn 3 là thắng.
+- Đồng hồ ngập chạy từ lúc vào màn. Chơi lại thì reset bản đồ, hàng, đồng hồ.
+
+window.game:
+  banDo() trả về mảng các dòng chữ của màn đang chơi ('#', '.', '~', 'H', 'K'); ở màn hình bắt đầu trả về màn 1.
+  trangThai() trả về { man: 1..3, x, y, coHang, thang, thua }. x cột, y dòng, tính từ 0, số nguyên. thang chỉ true khi xong cả 3 màn.
+
+Vì man.js và hinh.js có thể chưa có lúc bạn làm, nếu cần thử thì dùng file giả ở thư mục tạm khác, đừng ghi đè file thật. Xong thì báo ngắn gọn đã làm gì, đã kiểm tra gì.

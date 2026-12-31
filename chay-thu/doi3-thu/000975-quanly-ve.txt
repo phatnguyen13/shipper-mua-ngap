@@ -1,0 +1,12 @@
+Sửa hinh.js (thư mục …/doi3/game). Người chơi thử báo lỗi. Cùng lúc code đang sửa index.html/game.js, man đang sửa man.js; chỉ sửa hinh.js.
+
+PHẦN RÁP MỚI (code được giao y như vầy), s có thêm:
+  s.lyDo: 'ngap' | 'ketDuong' | null
+  s.tiLe: bề rộng canvas hiển thị (CSS px) chia cho 800
+Thiếu hai trường này thì vẫn phải chạy như cũ (lyDo coi là 'ngap', tiLe là 1).
+
+1. Thua do 'ketDuong' (người chơi có thể chưa chạm nước): hiện "Hết đường! Nước chặn hết lối rồi" kèm "Nhấn Enter hoặc chạm để chơi lại", không ghi "Chết máy".
+2. Điện thoại cầm dọc (tiLe khoảng 0,49): chữ thanh thông tin và nhãn "LẤY HÀNG" chỉ còn chừng 5-7px. Khi tiLe nhỏ thì phóng chữ lên (nhắm ít nhất khoảng 11px trên màn thật), rút gọn câu chữ nếu cần. Chữ không đè nhau, thanh thông tin vẫn nằm gọn ở dòng 0, không che đường. Các bảng bắt đầu/thua/xong/thắng cũng phải đọc được.
+3. Khách quá chìm (hình người nhỏ màu tím, không nhãn lúc chưa có hàng): làm nổi ngang chỗ lấy hàng và luôn có nhãn "KHÁCH", nhưng mũi tên chỉ đích vẫn cho biết đang cần tới đâu.
+
+Chụp và XEM hình ở tiLe 0,49 và 1 cho các trạng thái, gồm cả lúc đã lấy hàng và màn thắng. Chạy `node kiem_tra.mjs` (không sửa), báo ngắn gọn.

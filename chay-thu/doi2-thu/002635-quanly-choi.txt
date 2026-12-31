@@ -1,0 +1,6 @@
+Kiểm nhanh, chỉ phần mới đổi, ở …/doi2/game. Chỉ báo lỗi, không sửa file; script tạm để ngoài thư mục game.
+hinh.js vừa sửa: nhãn hai dòng đặt cố định mỗi chặng, ông shipper được vẽ sau cùng trong cảnh.
+1. Chạy node kiem_tra.mjs, báo nguyên văn.
+2. Xác nhận ông shipper KHÔNG vẽ đè lên màn mở đầu, thua, qua màn, thắng và thanh thông tin (kiểm thứ tự vẽ trong code và điểm ảnh trong trình duyệt), nhất là khi xe đứng ở hàng trên cùng.
+3. Chơi qua cả 3 màn, thua rồi Enter ở màn 3 vài lần (lần trước có một lần không chơi lại được, xem có lặp lại không, nhớ là chạm/Enter bị bỏ qua trong 0,4 giây đầu theo thiết kế). Không lỗi console.
+Ghi rõ cái chưa thử được.

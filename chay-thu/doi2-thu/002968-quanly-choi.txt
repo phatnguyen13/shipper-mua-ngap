@@ -1,0 +1,5 @@
+Kiểm nhanh ở …/doi2/game. Lần trước bạn bị lỗi giữa chừng, lần này làm gọn, xong mục nào ghi lại mục đó. Chỉ báo lỗi, không sửa file; script tạm để ngoài thư mục game.
+1. Chạy `node kiem_tra.mjs`, báo nguyên văn.
+2. hinh.js vừa đổi thứ tự vẽ (ông shipper vẽ sau cùng trong cảnh): đọc veCanh, xác nhận xe KHÔNG đè lên màn mở đầu, thua, qua màn, thắng và thanh thông tin, kể cả khi đứng ở hàng trên cùng.
+3. Mở index.html trong trình duyệt: ở màn 3, cho thua rồi chờ hơn 0,4 giây, nhấn Enter, lặp 5 lần; xem lần nào không chơi lại được không. Ghi lỗi console nếu có.
+Báo ngắn, ghi rõ cái chưa thử được.

@@ -1,0 +1,16 @@
+Xong, tôi chỉ sửa `hinh.js`. Sau lần sửa cuối, `node kiem_tra.mjs` báo **ĐẠT: qua hết 3 màn, 109 bước, thua 0 lần**.
+
+**Đính chính báo cáo trước:** con số "134 bước" và kết quả "không đè chữ" tôi đưa ra khi đó không đúng, xin bỏ. Tôi đã viết lại script đo và chạy lại. Lần này 964 lượt vẽ không có chữ nào đè nhau, tràn khung 720x576 hay bị bóp dưới 90%, và trang không báo lỗi.
+
+**Thua kiểu "hết đường" (`'ket'`)**
+- Bảng ghi "HẾT ĐƯỜNG!", "Nước vây kín, không giao được nữa" và "Nhấn Enter hoặc chạm để chơi lại".
+- Xe đứng yên, không khói, không vũng nước.
+- Chỗ xe không tới được bị làm tối, mép nước chặn đường viền đỏ, điểm bị cắt có dấu X và chữ "BỊ CẮT".
+- Bảng chữ tự dời lên xuống để che ít nhất ông shipper và các dấu đó.
+- `'chetmay'` giữ cảnh cũ, chỉ phóng to chữ và khung.
+
+**Chữ cho điện thoại dọc**
+- Chữ HUD, nhãn trên bản đồ và các màn chữ giờ từ cỡ 20 trở lên, tức khoảng 11 px trên màn rộng 390 px. Bảng hiệu trên nhà chỉ để trang trí nên giữ nguyên.
+- Để đủ chỗ, tôi rút chữ trên HUD thành "LẤY HÀNG", "GIAO KHÁCH" và "NGẬP".
+
+**Chưa kiểm:** tôi chưa nhìn hình bằng mắt và chưa thử trên điện thoại thật. Phép đo chỉ xét chữ với chữ và mép khung hình, không xét chữ có lòi khỏi nút hay bảng nền không. Bạn mở game trên điện thoại, chơi cho tới khi bị nước vây, rồi xem bố cục và độ dễ đọc giúp.

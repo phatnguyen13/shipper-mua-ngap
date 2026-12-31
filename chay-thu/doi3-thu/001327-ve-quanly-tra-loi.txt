@@ -1,0 +1,11 @@
+Cả 3 mục trong `hinh.js` đã xong. `node kiem_tra.mjs` báo **ĐẠT: qua hết 3 màn, 124 bước, thua 0 lần**. Ở đây phải chạy kèm `PLAYWRIGHT=/opt/node-tools/node_modules/playwright` vì máy không tự tìm ra thư viện này.
+
+1. **Kẹt đường:** bảng ghi "Hết đường! / Nước chặn hết lối rồi / Nhấn Enter hoặc chạm để chơi lại". Xe vẫn khô, không có khói hay nước phủ.
+2. **Màn hình nhỏ:** chữ được phóng to ở thanh thông tin, nhãn, màn bắt đầu và các bảng. Câu được rút gọn, ví dụ "LẤY HÀNG", "GIAO KHÁCH". Thanh thông tin vẫn nằm trong dòng 0.
+3. **Khách:** ô hồng rực, hình người to hơn và luôn có nhãn "KHÁCH". Khi đã lấy hàng, mũi tên ghi "GIAO KHÁCH".
+
+Thiếu `lyDo` và `tiLe` thì vẫn chạy như cũ.
+
+Tôi đã xem ảnh ghép các trạng thái ở tiLe 0,49 và 1 (bản đồ giả), cùng game thật trên khung dọc 390px và khung máy tính. Màn thua và màn thắng chỉ xem kỹ trên ảnh ghép. Ảnh cuối của `kiem_tra.mjs` chụp lúc bảng thắng còn đang hiện dần nên trông mờ.
+
+**Còn lại:** bảng hiệu quán trên nóc nhà vẫn rất nhỏ trên điện thoại. Tôi coi đó là trang trí nên không phóng to. Tôi cũng chưa thử trên điện thoại thật.

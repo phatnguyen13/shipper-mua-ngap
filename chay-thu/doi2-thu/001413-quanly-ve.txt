@@ -1,0 +1,2 @@
+Sửa tiếp hinh.js trong …/doi2/game (chỉ file này).
+Nhãn "GIAO ĐÂY" vẫn có lúc che số đếm ngược ở màn 2 (ô cột 7, dòng 10), nhãn "LẤY HÀNG" che ở màn 3 (ô cột 14, dòng 5). Số đếm ngược không được bị che ở bất kỳ màn, thời điểm nào: vẽ số sau (đè lên trên) nhãn không đủ nếu làm nhãn hết đọc được, nên hãy chọn chỗ đặt nhãn tránh mọi ô đang có số, giữ nguyên cỡ chữ. Kiểm bằng cách quét toàn bộ mốc thời gian của cả 3 màn (theo man.js), cả trước và sau khi lấy hàng, tính chồng lấn khung nhãn với khung số, và báo kết quả. Xong chạy lại node kiem_tra.mjs.

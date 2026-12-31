@@ -1,0 +1,15 @@
+Mình viết xong ba màn trong `man.js`. Chạy `node kiem_tra.mjs` với `game.js` và `hinh.js` hiện có thì **ĐẠT: qua 3 màn, 122 bước, thua 0 lần**.
+
+Số đo từ script giải của mình, với người chơi đứng yên 3 giây đầu và mỗi bước 190ms:
+
+| Màn | Số bước (nếu không có nước) | Qua được | Được đứng yên đầu màn tối đa | Dư so với mốc 3 giây |
+|---|---|---|---|---|
+| 1. Hẻm Phạm Ngũ Lão | 38 (38) | có | 21,4s | khoảng 18s |
+| 2. Chợ Bà Chiểu | 49 (41) | có | 11,4s | khoảng 8s |
+| 3. Đường Nguyễn Hữu Cảnh | 45 (43) | có | 7,7s | khoảng 4,7s |
+
+- **Phải tính đường:** ở màn 2 và 3, ai cứ đi theo đường ngắn nhất mà không nhìn nước thì chết (tính ở mốc 3 giây, 190ms). Màn 1 đi đường ngắn nhất vẫn qua.
+- **Bot có thể hư trên máy chậm:** bot chỉ né chỗ đang ngập và chơi lại thì đi y hệt. Mô phỏng cho thấy nó chết ở màn 2 và 3 với một số cặp độ trễ, ví dụ màn 2 chờ 1,9s và 200ms mỗi bước. Lần chạy thật, 122 bước đúng bằng tổng ba đường ngắn nhất, tức là bot đi nhanh nên chưa đụng bẫy. Nếu cần bài kiểm tra chắc hơn, mình nới giờ ngập ở hai màn này, đổi lại bẫy sẽ dễ hơn cho người chơi.
+- **Một lần đo lệch:** ngay sau khi sửa các ô ngập đặt nhầm, script báo màn 1 dư 16,1s, các lần sau báo 21,4s. Mình không rõ vì sao. Bảng trên lấy số của các lần sau, hai lần chạy liền trên cùng một bản `man.js` cho kết quả giống nhau.
+
+Mình chưa chơi tay và chưa xem hình, nên độ khó với người thật mới chỉ là tính trên mô phỏng.

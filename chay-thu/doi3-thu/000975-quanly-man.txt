@@ -1,0 +1,7 @@
+Sửa man.js (thư mục …/doi3/game). Người chơi thử thấy màn 1 quá dễ: đứng nhìn tới 21 giây vẫn thắng, đi đường ngắn nhất không cần để ý nước. Chủ muốn "phải tính đường trước mới kịp". Cùng lúc code sửa game.js (thêm: hết đường tới H/K thì xử thua luôn), ve sửa hinh.js; chỉ sửa man.js.
+
+- Màn 1: có ít nhất một chỗ phải chọn đường vì nước (đường dễ thấy nhất ngập sớm, đường vòng vẫn kịp). Thời gian dư sau 3 giây đứng nhìn, bước 190ms: khoảng 10-12 giây. Vẫn phải dễ hơn màn 2.
+- Màn 2 và 3 giữ độ khó (dư khoảng 8 và 4,7 giây), không sửa nếu không cần.
+- Giữ nguyên định dạng và các ràng buộc cũ.
+- `node kiem_tra.mjs` phải đạt (không sửa file đó). Bot của nó chỉ né chỗ đang ngập và chơi lại thì đi y hệt, nên bẫy ở màn 1 đừng làm nó thua hoài.
+- Chạy lại script giải cho cả 3 màn, báo số dư từng màn.

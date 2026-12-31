@@ -1,0 +1,15 @@
+Tôi đã viết xong `hinh.js` (chỉ ghi file này) theo đúng giao kèo `window.HINH = { CO: 48, veCanh }`.
+
+**Đã kiểm tra**
+- Vẽ thử cả 5 trạng thái: không lỗi, khoảng 2–3 ms mỗi khung trên trình duyệt chạy ngầm (ngân sách 60 khung/giây là khoảng 16 ms).
+- Chạy `node kiem_tra.mjs` với `index.html`, `game.js`, `man.js` hiện có: **ĐẠT, qua hết 3 màn, 84 bước, thua 0 lần**. Hai người kia làm cùng lúc, nên nếu họ sửa thêm thì cần chạy lại.
+
+**Chưa kiểm tra:** tôi chưa nhìn tận mắt hình vẽ ra, nên chưa dám nói là đẹp hay chữ không đè nhau. Nhờ mở `index.html` xem qua, nhất là bảng hiệu, ô cảnh báo và màn mở đầu. Độ mượt trên điện thoại thật cũng chưa thử.
+
+**Trong hình có**
+- **Phố:** nhà ống có bảng hiệu tiếng Việt và mái hiên, mái tôn, mái ngói, bồn nước, cây phượng, dây điện. Đường nhựa ướt có vỉa hè và ánh đèn hắt xuống.
+- **Nước:** ô ngập có sóng, bọt mép nước và rác trôi. Ô còn 5 giây trở xuống nhấp nháy, viền đứt và đếm ngược to; ô ngập xa hơn chỉ có giọt nước nhỏ kèm số giây.
+- **Shipper:** nón bảo hiểm, thùng hàng trống hoặc có hàng, xoay theo hướng, rung, té nước. Thua thì bốc khói.
+- **Không khí và giao diện:** mưa (màn sau dày hơn), gợn giọt, sấm chớp, mũi tên chỉ mục tiêu, thanh thông tin, màn mở đầu, thua, qua màn và thắng.
+
+`kiem_tra.mjs` không đòi gì riêng ở phần hình.

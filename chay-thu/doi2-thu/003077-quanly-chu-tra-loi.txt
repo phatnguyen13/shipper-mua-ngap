@@ -1,0 +1,24 @@
+Game **"Shipper Mùa Ngập"** làm xong rồi, bạn mở `index.html` rồi nhấn Enter là chơi. Thư mục game là `…/doi2/game`.
+
+**Nhưng chưa ai trong nhóm nhìn tận mắt hình**, vì không ai mở được ảnh. Mình chưa dám nói là đẹp hay ra chất Sài Gòn mùa mưa, nên bạn chơi thử và xem giúp.
+
+**Đã kiểm**
+- `node kiem_tra.mjs` ở lần chạy cuối: **ĐẠT, qua hết 3 màn, 86 bước, thua 0 lần**.
+- Chơi trên trình duyệt tự động: thua rồi nhấn Enter thì chơi lại đúng màn đó, không có lỗi console.
+- Lần kiểm cuối chỉ tự chơi qua màn 1 và 2 rồi thử thua ở màn 3. Bản trước đó đã chơi tới màn thắng.
+
+**Trong game có**
+- Nhà ống, bảng hiệu tiếng Việt, mưa, ông shipper đội nón bảo hiểm chở thùng hàng. Mỗi màn một không khí khác.
+- Ô sắp ngập có đếm ngược để tính đường.
+- Đầu mỗi màn có 3 giây xem bản đồ, đi bước đầu tiên thì nước bắt đầu tính giờ luôn. Cái này mình thêm, bạn không yêu cầu.
+
+**Chỗ có thể chưa đúng ý bạn**
+- **Màn 1 gần như không cần tính đường**, đi đường ngắn nhất nào cũng kịp. Mình để vậy cho người mới làm quen; muốn gắt hơn thì mình chỉnh.
+- **Màn 3** đi đường ngắn nhất mà không nhìn nước là thua, nhưng thấy ô ngập rồi quay đầu vẫn có thể qua.
+- **Ba màn chung một kiểu phố**, khác nhau ở màu, cảnh và nước ngập.
+- **Nhấn phím lâu hơn khoảng 0,22 giây** thì xe đi 2 ô.
+
+**Cần bạn thử**
+- **Điện thoại thật:** vuốt và chạm mới thử giả lập, chưa thử iPhone hay Safari. Cầm dọc thì bản đồ hơi nhỏ.
+- **Nhãn "LẤY HÀNG" / "GIAO ĐÂY":** giờ nằm trên nóc nhà và đứng yên. Khi xe chạy sát, xe che một phần chữ.
+- **Độ khó:** chưa có người thật chơi, bạn thấy màn nào gắt hay dễ quá thì nói mình.

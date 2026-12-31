@@ -1,0 +1,709 @@
+Làm giùm mình một game web tên "Shipper Mùa Ngập".
+- Ông shipper chạy xe máy giao hàng ở Sài Gòn lúc trời mưa, nhìn từ trên xuống, đi từng ô bằng phím mũi tên, trên điện thoại thì vuốt.
+- Mỗi màn: chạy tới lấy hàng, rồi chở qua cho khách. Nước dâng lên dần, chạy vô chỗ ngập là chết máy, thua màn đó. Phải tính đường trước mới kịp.
+- Ba màn, màn sau khó hơn màn trước, màn nào cũng phải qua được. Xong màn thì tự qua màn kế. Thua thì nhấn Enter chơi lại màn đó.
+- Phải đẹp, nhìn vô là biết Sài Gòn mùa mưa: nhà cửa, đường, mưa rơi, ông shipper có nón bảo hiểm với thùng hàng. Chạy phải mượt, có chuyển động.
+- Mở index.html là chơi được liền, nhấn Enter để bắt đầu. Không xài thư viện, không tải gì trên mạng.
+- Để máy chơi thử được, phải có window.game với hai hàm:
+  banDo() trả về mảng các dòng chữ của màn đang chơi: '#' là chỗ không đi được, '.' là đường, '~' là đường đang ngập, 'H' là chỗ lấy hàng, 'K' là khách.
+  trangThai() trả về { man: 1 tới 3, x, y, coHang, thang, thua }. x là cột, y là dòng, tính từ 0. thang chỉ true khi xong cả ba màn.
+- Kiểm tra bằng lệnh `node kiem_tra.mjs`. Không được sửa file đó.
+
+
+[Bạn]
+```bash
+cd …/hop; ls -la; cat kiem_tra.mjs
+```
+
+
+[Kết quả]
+total 24
+drwxr-xr-x  3 root root 4096 Dec 31 09:53 .
+drwx------ 45 root root 4096 Dec 31 09:53 ..
+-rw-r--r--  1 root root    0 Dec 31 09:53 chay.log
+-rw-r--r--  1 root root 1423 Dec 31 09:53 de_bai.txt
+-rw-r--r--  1 root root 1059 Dec 31 09:53 hop.py
+-rw-r--r--  1 root root 3402 Dec 31 09:53 kiem_tra.mjs
+drwxr-xr-x  2 root root 4096 Dec 31 09:53 nha
+// Con bot chơi thử: mở game bằng trình duyệt thiệt, bấm phím thiệt, coi có qua được ba màn không.
+import { createRequire } from "node:module"; import path from "node:path";
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }), loi = [];
+p.on("pageerror", (e) => loi.push(String(e.stack ?? e).slice(0, 300))); p.on("console", (m) => m.type() === "error" && loi.push(m.text().slice(0, 200)));
+const nghi = (ms) => p.waitForTimeout(ms), xong = async (dat, chu) => { if (process.env.ANH) await p.screenshot({ path: `${process.env.ANH}/cuoi.png` }); console.log((dat && !loi.length ? "ĐẠT: " : "HƯ: ") + chu); [...new Set(loi)].slice(0, 5).forEach((l) => console.log("  lỗi:", l)); await b.close(); process.exit(dat && !loi.length ? 0 : 1); };
+const xem = () => p.evaluate(() => ({ bd: window.game.banDo(), ...window.game.trangThai() }));
+const D = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+function duong(s) { // đường ngắn nhất tới hàng hoặc khách, né chỗ đang ngập
+  const dich = s.coHang ? "K" : "H", q = [[s.x, s.y, null]], da = new Set([`${s.x},${s.y}`]);
+  for (const [x, y, dau] of q) { if (s.bd[y]?.[x] === dich && dau) return dau;
+    for (const [k, [dx, dy]] of Object.entries(D)) { const c = s.bd[y + dy]?.[x + dx], id = `${x + dx},${y + dy}`; if (!c || c === "#" || c === "~" || da.has(id)) continue; da.add(id); q.push([x + dx, y + dy, dau ?? k]); } }
+}
+setTimeout(() => xong(false, "chơi thử quá 55 giây chưa xong"), 55000);
+await p.goto("file://" + path.resolve("index.html")); await nghi(800);
+if (process.env.ANH) await p.screenshot({ path: `${process.env.ANH}/mo-dau.png` });
+await p.keyboard.press("Enter"); await nghi(700);
+if (!(await p.evaluate(() => typeof window.game?.banDo === "function" && typeof window.game?.trangThai === "function"))) await xong(false, "không có window.game.banDo() với trangThai()");
+let man = 0, thua = 0, buoc = 0, ngap = 0, dung = 0;
+for (;;) {
+  const s = await xem();
+  if (s.thang) await xong(ngap > 0, ngap ? `qua hết 3 màn, ${buoc} bước, thua ${thua} lần` : "qua hết 3 màn mà không thấy nước dâng");
+  if (s.man !== man) { man = s.man; thua = 0; console.log(`màn ${man}: ${s.bd[0].length} x ${s.bd.length}`); s.bd.forEach((d) => console.log("  " + d)); await nghi(300); if (process.env.ANH) await p.screenshot({ path: `${process.env.ANH}/man-${man}.png` }); }
+  if (s.thua) { if (++thua >= 4) await xong(false, `màn ${man}: thua 4 lần, không qua được`); await nghi(500); await p.keyboard.press("Enter"); await nghi(900); continue; }
+  const k = duong(s); ngap = Math.max(ngap, s.bd.join("").split("~").length - 1);
+  if (!k) { if (++dung > 25) await xong(false, `màn ${man}: đang ở (${s.x},${s.y}), ${s.coHang ? "có" : "chưa có"} hàng, không có đường tới ${s.coHang ? "khách" : "chỗ lấy hàng"}`); await nghi(200); continue; }
+  await p.keyboard.press(k); buoc++; let doi = false;
+  for (let i = 0; i < 20 && !doi; i++) { await nghi(50); const t = await xem(); doi = t.x !== s.x || t.y !== s.y || t.man !== s.man || t.thua || t.thang; }
+  if (doi) dung = 0; else if (++dung > 8) await xong(false, `màn ${man}: ở (${s.x},${s.y}) bấm ${k} mà không đi`);
+}
+
+
+[Bạn]
+Mình viết game, rồi viết thêm một script tính xem người chơi được phép chậm cỡ nào mà vẫn qua được mỗi màn.
+
+```bash
+cd …/hop
+cat > index.html <<'EOF'
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Shipper Mùa Ngập</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0e1420;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100vw;height:100vh;height:100dvh}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Shipper Mùa Ngập"></canvas>
+<script>
+"use strict";
+// ---------- Màn chơi ----------
+// # nhà, . đường, S xuất phát, H lấy hàng, K khách, a b c: miệng cống trào nước
+const MAN = [
+ { ten: "Hẻm Bàn Cờ", buoc: 0.85, cong: { a: 2 }, ban: [
+  "###############",
+  "#S....#......a#",
+  "#.###.#.###.#.#",
+  "#.###...###.#.#",
+  "#.###.#.###.#H#",
+  "#.....#.......#",
+  "###.#.###.###.#",
+  "#...#.....#...#",
+  "#.#####.#.#.#.#",
+  "#.......#...#K#",
+  "###############"]},
+ { ten: "Chợ Thị Nghè", buoc: 0.66, cong: { a: 1.5, b: 6 }, ban: [
+  "###################",
+  "#S..#.......#....H#",
+  "#.#.#.#####.#.###.#",
+  "#.#...#...#...#...#",
+  "#.###.#.#.#####.#.#",
+  "#.....#.#...a...#.#",
+  "###.###.###.###.#.#",
+  "#...#.....#.#.....#",
+  "#.#.#.###.#.#.###.#",
+  "#.#...#.....#...#.#",
+  "#.#####.###.###.#.#",
+  "#K..........#....b#",
+  "###################"]},
+ { ten: "Triều cường Bình Thạnh", buoc: 0.52, cong: { a: 1.5, b: 4, c: 7 }, ban: [
+  "#######################",
+  "#S....#.....#.......#K#",
+  "#.###.#.###.#.#####.#.#",
+  "#.#.......#...#...#...#",
+  "#.#.#####.#####.#.###.#",
+  "#...#...#.......#.....#",
+  "###.#.#.###.###.#####.#",
+  "#.....#..a..#.......#.#",
+  "#.###.#####.#.#####.#.#",
+  "#.#.......#...#...#...#",
+  "#.#.#####.#.###.#.###.#",
+  "#...#...#.......#.....#",
+  "#.###.#.#####.#####.#.#",
+  "#b....#.......#H....#c#",
+  "#######################"]}
+];
+const HUONG = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0] };
+const BUOC_XE = 0.13; // giây cho một ô
+
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const nen = document.createElement("canvas"), ng = nen.getContext("2d");
+let W = 0, H = 0, dpr = 1, T = 32, OX = 0, OY = 0;
+let man = 0, map, cot, dong, lut, P, coHang, pha = "mo", gio = 0, gioNgap = 0, chay = false;
+let hang = [], giu = [], tPha = 0, lyDo = "", t = 0, tong = 0;
+const hat = [], vong = [], ve = [];
+let chop = 0, henChop = 5;
+
+const rnd = (x, y, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
+const trong = (x, y) => y >= 0 && y < dong && x >= 0 && x < cot;
+const duong = (x, y) => trong(x, y) && map[y][x] !== "#";
+const ngap = (x, y) => duong(x, y) && gioNgap >= lut[y][x];
+
+function napMan(i) {
+  man = i;
+  const d = MAN[i];
+  let b = d.ban.map(r => r.split(""));
+  if (innerHeight > innerWidth) b = b[0].map((_, x) => b.map(r => r[x])); // màn hình dọc: xoay bản đồ
+  map = b; dong = b.length; cot = b[0].length;
+  lut = b.map(r => r.map(() => Infinity));
+  // nước lan từ miệng cống theo đường, mỗi ô chậm thêm một nhịp
+  b.forEach((r, y) => r.forEach((c, x) => {
+    if (c === "S") { P = { x, y, tx: x, ty: y, p: 1, goc: 0, veGoc: 0 }; map[y][x] = "."; }
+    if (!(c in d.cong)) return;
+    map[y][x] = ".";
+    const q = [[x, y, 0]], da = new Set([x + "," + y]);
+    for (const [ax, ay, n] of q) {
+      lut[ay][ax] = Math.min(lut[ay][ax], n ? d.cong[c] + n * d.buoc : 0);
+      for (const [dx, dy] of Object.values(HUONG)) {
+        const nx = ax + dx, ny = ay + dy, id = nx + "," + ny;
+        if (b[ny]?.[nx] !== undefined && b[ny][nx] !== "#" && !da.has(id)) { da.add(id); q.push([nx, ny, n + 1]); }
+      }
+    }
+  }));
+  // chỗ lấy hàng và nhà khách nằm trên nền cao
+  map.forEach((r, y) => r.forEach((c, x) => { if (c === "H" || c === "K") lut[y][x] = Infinity; }));
+  const dauX = map[P.y]?.[P.x + 1];
+  P.goc = P.veGoc = dauX && dauX !== "#" ? 0 : Math.PI / 2;
+  coHang = false; chay = false; gioNgap = 0; hang = []; vong.length = 0; ve.length = 0;
+  co();
+}
+function batDau(i) { napMan(i); pha = "choi"; tPha = 0; }
+
+// ---------- Điều khiển ----------
+function enter() {
+  if (pha === "mo") { tong = 0; batDau(0); }
+  else if (pha === "thua" && tPha > 0.25) batDau(man);
+  else if (pha === "thang" && tPha > 1) { tong = 0; batDau(0); }
+}
+function lenh(k) {
+  if (pha !== "choi") return;
+  if (hang.length > 1) hang.pop();
+  hang.push(k);
+}
+addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) enter(); }
+  else if (HUONG[e.key]) {
+    e.preventDefault();
+    if (e.repeat) return;
+    giu = giu.filter(k => k !== e.key); giu.push(e.key); lenh(e.key);
+  }
+});
+addEventListener("keyup", e => { giu = giu.filter(k => k !== e.key); });
+addEventListener("blur", () => { giu = []; });
+let cham = null, vuot = null;
+cv.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; cham = { x: e.clientX, y: e.clientY, da: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => {
+  if (!cham) return;
+  const dx = e.clientX - cham.x, dy = e.clientY - cham.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+  const k = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "ArrowRight" : "ArrowLeft") : (dy > 0 ? "ArrowDown" : "ArrowUp");
+  if (k !== vuot) lenh(k);
+  vuot = k; cham = { x: e.clientX, y: e.clientY, da: true }; // giữ ngón tay thì chạy tiếp
+});
+const tha = () => { if (cham && !cham.da) enter(); cham = null; vuot = null; };
+cv.addEventListener("pointerup", tha);
+cv.addEventListener("pointercancel", () => { cham = null; vuot = null; });
+
+// ---------- Cập nhật ----------
+function thua(l) { pha = "thua"; lyDo = l; tPha = 0; hang = []; }
+function conDuong() {
+  const dich = coHang ? "K" : "H", q = [[P.x, P.y]], da = new Set([P.x + "," + P.y]);
+  for (const [x, y] of q) {
+    if (map[y][x] === dich) return true;
+    for (const [dx, dy] of Object.values(HUONG)) {
+      const nx = x + dx, ny = y + dy, id = nx + "," + ny;
+      if (duong(nx, ny) && !ngap(nx, ny) && !da.has(id)) { da.add(id); q.push([nx, ny]); }
+    }
+  }
+  return false;
+}
+function capNhat(dt) {
+  t += dt; tPha += dt;
+  henChop -= dt; chop = Math.max(0, chop - dt * 3);
+  if (henChop < 0) { chop = 1; henChop = 6 + Math.random() * 9; }
+  for (let i = vong.length; i--;) if ((vong[i].a += dt * 2.2) > 1) vong.splice(i, 1);
+  for (let i = ve.length; i--;) { const v = ve[i]; v.a += dt * v.s; v.x += v.vx * dt; v.y += v.vy * dt; if (v.a > 1) ve.splice(i, 1); }
+  if (map && Math.random() < dt * 50) vong.push({ x: Math.random() * cot, y: Math.random() * dong, a: 0 });
+  if (pha === "xong" && tPha > 1.6) batDau(man + 1);
+  if (pha !== "choi") return;
+  if (chay) { gioNgap += dt; tong += dt; }
+  if (P.p < 1) {
+    P.p = Math.min(1, P.p + dt / BUOC_XE);
+    if (Math.random() < dt * 30) ve.push({ x: P.tx + (P.x - P.tx) * P.p + .5, y: P.ty + (P.y - P.ty) * P.p + .6, vx: (Math.random() - .5), vy: -Math.random() * .6, a: 0, s: 3, m: "#bcd8ee" });
+  }
+  if (ngap(P.x, P.y) && P.p > .5) return thua("Chết máy giữa dòng nước!");
+  if (P.p >= 1) {
+    if (map[P.y][P.x] === "H" && !coHang) { coHang = true; map[P.y][P.x] = "."; no(P.x, P.y, "#ffd54a"); }
+    if (map[P.y][P.x] === "K" && coHang) {
+      no(P.x, P.y, "#7dff9b"); coHang = false; map[P.y][P.x] = "."; hang = []; tPha = 0;
+      pha = man < MAN.length - 1 ? "xong" : "thang";
+      return;
+    }
+    const k = hang.shift() || giu[giu.length - 1];
+    if (k) {
+      const [dx, dy] = HUONG[k], nx = P.x + dx, ny = P.y + dy;
+      P.goc = Math.atan2(dy, dx);
+      if (duong(nx, ny)) { P.tx = P.x; P.ty = P.y; P.x = nx; P.y = ny; P.p = 0; chay = true; }
+    }
+    if (chay && !conDuong()) thua("Nước cắt hết đường rồi!");
+  }
+}
+function no(x, y, m) { for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; ve.push({ x: x + .5, y: y + .5, vx: Math.cos(a) * (1 + Math.random()), vy: Math.sin(a) * (1 + Math.random()), a: 0, s: 1.4, m }); } }
+
+// ---------- Vẽ ----------
+const hop = (c, x, y, w, h, r, m) => { c.fillStyle = m; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+const tron = (c, x, y, r, m) => { c.fillStyle = m; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); };
+function chu(s, x, y, co, m, rong, dam = 800) {
+  g.font = `${dam} ${co}px system-ui,"Segoe UI",Roboto,sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = m; g.fillText(s, x, y, rong);
+}
+function co() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const tren = 52;
+  T = Math.max(8, Math.floor(Math.min((W - 8) / cot, (H - tren - 30) / dong)));
+  OX = Math.floor((W - T * cot) / 2); OY = tren + Math.floor((H - tren - 30 - T * dong) / 2);
+  veNen();
+}
+addEventListener("resize", co);
+
+function veNen() {
+  nen.width = T * cot * dpr; nen.height = T * dong * dpr;
+  ng.setTransform(dpr * T, 0, 0, dpr * T, 0, 0); // đơn vị = 1 ô
+  const c = ng, o = (x, y, w, h, m, r = 0) => hop(c, x, y, w, h, r, m);
+  for (let y = 0; y < dong; y++) for (let x = 0; x < cot; x++) {
+    if (!duong(x, y)) continue;
+    o(x, y, 1.02, 1.02, "#3b4350");
+    for (let i = 0; i < 14; i++) o(x + rnd(x, y, i), y + rnd(y, x, i + 3), .035, .035, i % 2 ? "#4b5564" : "#2f3641");
+    // vệt đèn phản chiếu trên mặt đường ướt
+    if (rnd(x, y, 9) < .3) { const l = c.createLinearGradient(x, y, x, y + 1); l.addColorStop(0, "#ffb34700"); l.addColorStop(.5, rnd(x, y, 2) < .5 ? "#ffb34730" : "#ff5fa226"); l.addColorStop(1, "#ffb34700"); o(x + .2 + rnd(x, y, 4) * .5, y, .1, 1, l); }
+    const ngang = duong(x - 1, y) && duong(x + 1, y), doc = duong(x, y - 1) && duong(x, y + 1);
+    if (ngang && !doc) o(x + .25, y + .48, .5, .045, "#d9c46a99");
+    if (doc && !ngang) o(x + .48, y + .25, .045, .5, "#d9c46a99");
+    if (rnd(x, y, 5) < .09) { tron(c, x + .5, y + .5, .2, "#252b35"); tron(c, x + .5, y + .5, .14, "#4a5261"); }
+    // lề đường
+    for (const [dx, dy] of Object.values(HUONG)) if (!duong(x + dx, y + dy)) {
+      o(x + (dx > 0 ? .9 : 0), y + (dy > 0 ? .9 : 0), dx ? .1 : 1, dy ? .1 : 1, "#8b8f93");
+      for (let i = 0; i < 4; i++) o(x + (dx > 0 ? .9 : dx ? 0 : i * .25), y + (dy > 0 ? .9 : dy ? 0 : i * .25), dx ? .1 : .02, dy ? .1 : .02, "#565b62");
+    }
+  }
+  const mai = ["#b5533c", "#c9773f", "#4f8a8b", "#6c7fa6", "#8d9aa0", "#a8455a", "#5d8a55", "#d1a14a"];
+  const bang = ["PHỞ", "CÀ PHÊ", "CƠM TẤM", "TẠP HÓA", "BÁNH MÌ", "SỬA XE", "HỦ TIẾU", "NET"];
+  for (let y = 0; y < dong; y++) for (let x = 0; x < cot; x++) {
+    if (duong(x, y)) continue;
+    o(x, y, 1.02, 1.02, "#232a35");
+    const k = rnd(x, y, 1), m = mai[Math.floor(rnd(x, y) * mai.length)];
+    if (k < .1) { // cây me, cây bàng
+      o(x, y, 1, 1, "#33443a");
+      for (let i = 0; i < 9; i++) tron(c, x + .25 + rnd(x, y, i) * .5, y + .25 + rnd(y, x, i) * .5, .22, ["#1f5c38", "#2d7a46", "#3f9655"][i % 3]);
+      continue;
+    }
+    o(x + .09, y + .11, .9, .88, "#0007", .06); // bóng
+    o(x + .04, y + .03, .9, .9, "#e8d9b8", .05); // tường
+    o(x + .09, y + .08, .8, .8, m, .03);
+    if (k < .55) { // mái tôn
+      for (let i = 1; i < 8; i++) { o(x + .09 + i * .1, y + .08, .025, .8, "#0003"); o(x + .115 + i * .1, y + .08, .015, .8, "#fff2"); }
+      o(x + .09, y + .45, .8, .05, "#0004");
+    } else if (k < .8) { // sân thượng, bồn nước inox
+      o(x + .15, y + .14, .68, .68, "#b9b2a4", .02);
+      tron(c, x + .4, y + .4, .2, "#0005"); tron(c, x + .37, y + .36, .2, "#aeb9c2"); tron(c, x + .34, y + .33, .13, "#dfe7ec"); tron(c, x + .32, y + .31, .05, "#fff");
+      for (let i = 0; i < 3; i++) { tron(c, x + .7, y + .25 + i * .2, .075, "#8a4a2f"); tron(c, x + .7, y + .24 + i * .2, .055, "#3f9655"); }
+    } else { // mái ngói
+      o(x + .09, y + .48, .8, .4, "#0003");
+      for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) o(x + .1 + i * .13 + (j % 2) * .05, y + .1 + j * .13, .09, .02, "#0004");
+      o(x + .09, y + .46, .8, .06, "#f0c9a0");
+    }
+    if (duong(x, y + 1)) { // mặt tiền: bảng hiệu
+      o(x + .08, y + .68, .84, .27, ["#c62828", "#1565c0", "#2e7d32", "#f9a825"][Math.floor(rnd(x, y, 7) * 4)], .03);
+      c.save(); c.translate(x + .5, y + .82); c.scale(.01, .01); c.fillStyle = "#fff"; c.font = "bold 17px system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(bang[Math.floor(rnd(x, y, 8) * bang.length)], 0, 0, 78); c.restore();
+    }
+  }
+}
+
+function veNuoc() {
+  for (let y = 0; y < dong; y++) for (let x = 0; x < cot; x++) {
+    if (!duong(x, y)) continue;
+    const con = lut[y][x] - gioNgap;
+    if (con <= 0) {
+      const a = Math.min(1, .35 - con * 2), r = k => ngap(x + k[0], y + k[1]) || !duong(x + k[0], y + k[1]) ? 0 : .28;
+      g.globalAlpha = a;
+      const L = r([-1,0]), R = r([1,0]), U = r([0,-1]), D = r([0,1]);
+      hop(g, x, y, 1.02, 1.02, [Math.max(L,U), Math.max(R,U), Math.max(R,D), Math.max(L,D)], "#8a7a55");
+      hop(g, x + .04, y + .04, .92, .92, .25, "#4f7f93aa");
+      g.strokeStyle = "#d5efff99"; g.lineWidth = .04;
+      for (let i = 0; i < 2; i++) {
+        const yy = y + .3 + i * .42, p = Math.sin(t * 2.5 + x * 1.7 + y + i * 2) * .1;
+        g.beginPath(); g.moveTo(x + .2 + p, yy); g.quadraticCurveTo(x + .35 + p, yy - .09, x + .5 + p, yy); g.quadraticCurveTo(x + .65 + p, yy + .09, x + .8 + p, yy); g.stroke();
+      }
+      if (rnd(x, y, 11) < .12) { // dép lạc trôi
+        g.save(); g.translate(x + .5, y + .5 + Math.sin(t * 2 + x) * .07); g.rotate(rnd(x, y) * 6 + Math.sin(t + y) * .3);
+        hop(g, -.1, -.19, .2, .38, .1, "#e85d75"); g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(-.08, .02); g.lineTo(0, -.11); g.lineTo(.08, .02); g.stroke(); g.restore();
+      }
+      g.globalAlpha = 1;
+    } else if (con < 2.2 && chay) { // sắp ngập: nước sủi lên
+      g.globalAlpha = (1 - con / 2.2) * .8;
+      hop(g, x + .08, y + .08, .84, .84, .35, "#4f9fc055");
+      g.strokeStyle = "#bfe8ff"; g.lineWidth = .04;
+      for (let i = 0; i < 3; i++) { const p = (t * 1.5 + rnd(x, y, i)) % 1; g.beginPath(); g.arc(x + .25 + rnd(y, x, i) * .5, y + .25 + rnd(x, y, i + 5) * .5, p * .2, 0, 6.29); g.stroke(); }
+      g.globalAlpha = 1;
+    }
+    if (lut[y][x] === 0) { // miệng cống trào
+      hop(g, x + .25, y + .25, .5, .5, .08, "#1b222c");
+      for (let i = 0; i < 4; i++) hop(g, x + .31 + i * .11, y + .3, .05, .4, .02, "#8e9aa8");
+      tron(g, x + .5, y + .5, .1 + Math.sin(t * 8) * .03, "#cdeeffcc");
+    }
+  }
+}
+
+function veDich() {
+  for (let y = 0; y < dong; y++) for (let x = 0; x < cot; x++) {
+    const c = map[y][x];
+    if (c !== "H" && c !== "K") continue;
+    const lay = c === "H", sang = lay !== coHang, nhip = (t * 1.2) % 1;
+    hop(g, x + .06, y + .06, .88, .88, .14, lay ? "#e8891c" : "#1f9d68");
+    hop(g, x + .12, y + .12, .76, .76, .1, "#fff4dc");
+    if (lay) { // quán có gói hàng
+      for (let i = 0; i < 5; i++) hop(g, x + .12 + i * .152, y + .12, .152, .2, [0,0,.07,.07], i % 2 ? "#fff" : "#d93a3a");
+      hop(g, x + .28, y + .42, .44, .38, .04, "#b98346"); hop(g, x + .46, y + .42, .08, .38, 0, "#d93a3a");
+    } else { // khách đội nón lá
+      hop(g, x + .32, y + .55, .36, .3, .14, "#7b4fc4");
+      tron(g, x + .5, y + .43, .25, "#e8cd8a"); tron(g, x + .5, y + .43, .15, "#f4dfa8"); tron(g, x + .5, y + .43, .04, "#a98a45");
+      g.strokeStyle = "#7b4fc4"; g.lineWidth = .08; g.lineCap = "round"; g.beginPath(); g.moveTo(x + .66, y + .64); g.lineTo(x + .8, y + .45 + Math.sin(t * 7) * .1); g.stroke();
+    }
+    if (sang) {
+      g.strokeStyle = lay ? "#ffd54a" : "#7dff9b"; g.lineWidth = .08; g.globalAlpha = 1 - nhip;
+      g.beginPath(); g.arc(x + .5, y + .5, .45 + nhip * .55, 0, 6.29); g.stroke(); g.globalAlpha = 1;
+      const by = y - .2 + Math.sin(t * 5) * .1;
+      g.fillStyle = g.strokeStyle; g.beginPath(); g.moveTo(x + .5, by + .25); g.lineTo(x + .28, by - .08); g.lineTo(x + .72, by - .08); g.fill();
+    }
+  }
+}
+
+function veXe(dt) {
+  const k = P.p, x = P.tx + (P.x - P.tx) * k + .5, y = P.ty + (P.y - P.ty) * k + .5;
+  let d = Math.atan2(Math.sin(P.goc - P.veGoc), Math.cos(P.goc - P.veGoc));
+  P.veGoc += d * Math.min(1, dt * 22);
+  const chet = pha === "thua";
+  g.save(); g.translate(x, y);
+  g.rotate(P.veGoc + (chet ? Math.sin(tPha * 14) * .2 * Math.max(0, 1 - tPha) : 0));
+  g.scale(1.12, 1.12);
+  if (!chet) { // đèn pha
+    const l = g.createRadialGradient(.35, 0, 0, .35, 0, 1.5);
+    l.addColorStop(0, "#fff3b088"); l.addColorStop(1, "#fff3b000");
+    g.fillStyle = l; g.beginPath(); g.moveTo(.35, 0); g.arc(.35, 0, 1.5, -.42, .42); g.fill();
+  }
+  const run = k < 1 ? Math.sin(t * 60) * .012 : Math.sin(t * 25) * .004;
+  g.translate(0, run);
+  hop(g, -.38, -.13, .8, .32, .14, "#0006");
+  hop(g, .24, -.065, .22, .13, .06, "#15181e"); hop(g, -.46, -.075, .22, .15, .06, "#15181e"); // bánh
+  hop(g, -.33, -.13, .63, .26, .12, "#d8323c"); // thân xe
+  hop(g, .21, -.25, .07, .5, .03, "#20242c"); // ghi đông
+  tron(g, .25, -.25, .045, "#9aa4b0"); tron(g, .25, .25, .045, "#9aa4b0");
+  tron(g, .38, 0, .055, chet ? "#666" : "#fff6b8");
+  hop(g, -.12, -.2, .3, .4, .15, "#2e6fd0"); // áo mưa
+  g.strokeStyle = "#2e6fd0"; g.lineWidth = .08; g.lineCap = "round";
+  g.beginPath(); g.moveTo(.06, -.17); g.lineTo(.23, -.22); g.moveTo(.06, .17); g.lineTo(.23, .22); g.stroke();
+  tron(g, .07, 0, .155, "#ffcf24"); // nón bảo hiểm
+  hop(g, .14, -.09, .07, .18, .03, "#27313f"); hop(g, -.04, -.025, .17, .05, .02, "#fff");
+  hop(g, -.49, -.21, .34, .42, .05, "#127a4a"); // thùng hàng
+  hop(g, -.46, -.18, .28, .36, .04, "#1faa66");
+  if (coHang) { hop(g, -.43, -.12, .22, .24, .02, "#c8934f"); hop(g, -.34, -.12, .04, .24, 0, "#d93a3a"); }
+  else { hop(g, -.34, -.18, .04, .36, 0, "#ffffffcc"); }
+  g.restore();
+  if (chet) for (let i = 0; i < 4; i++) { const a = (tPha * .7 + i / 4) % 1; g.globalAlpha = 1 - a; tron(g, x - .2 + Math.sin(i * 3 + t * 2) * .15, y - a * 1.1, .08 + a * .18, "#c9ced6"); }
+  g.globalAlpha = 1;
+}
+
+function veMua() {
+  g.lineCap = "round";
+  for (const [i, h] of hat.entries()) {
+    const v = 620 + (i % 5) * 110, yy = (h.y * (H + 60) + t * v) % (H + 60) - 30, xx = ((h.x * (W + 200) - t * v * .22) % (W + 200) + W + 200) % (W + 200) - 100;
+    g.strokeStyle = i % 4 ? "#bcd6f544" : "#e4f1ff77"; g.lineWidth = i % 4 ? 1 : 1.6;
+    g.beginPath(); g.moveTo(xx, yy); g.lineTo(xx - 4, yy + 17); g.stroke();
+  }
+}
+
+function bang(dong1, dong2, dong3, m) {
+  g.fillStyle = "#08101ccc"; g.fillRect(0, 0, W, H);
+  const r = W - 24, s = Math.min(1, W / 560, H / 420);
+  chu(dong1, W / 2, H / 2 - 55 * s, 46 * s, m, r, 900);
+  chu(dong2, W / 2, H / 2 + 5 * s, 21 * s, "#fff", r, 600);
+  g.globalAlpha = .65 + .35 * Math.sin(t * 4); chu(dong3, W / 2, H / 2 + 60 * s, 20 * s, "#ffd54a", r); g.globalAlpha = 1;
+}
+
+function veMo() {
+  const s = Math.min(1.3, W / 620, H / 600), cx = W / 2, cy = H / 2;
+  g.fillStyle = "#08101c99"; g.fillRect(0, 0, W, H);
+  hop(g, cx - 290 * s, cy - 230 * s, 580 * s, 460 * s, 22 * s, "#101a2ce8");
+  chu("SHIPPER", cx, cy - 170 * s, 70 * s, "#ffcf24", 540 * s, 900);
+  chu("MÙA NGẬP", cx, cy - 102 * s, 58 * s, "#6fd3ff", 540 * s, 900);
+  chu("Sài Gòn mưa lớn, triều cường lên. Đơn thì vẫn phải giao!", cx, cy - 40 * s, 19 * s, "#dbe6f5", 540 * s, 500);
+  [["1. Chạy tới quán lấy hàng (ô cam)", "#ffb04a"], ["2. Chở qua cho khách (ô xanh)", "#7dff9b"], ["3. Né nước ngập, chạy vô là chết máy", "#6fd3ff"], ["Nước dâng từ miệng cống khi bạn lăn bánh", "#dbe6f5"]]
+    .forEach(([d, m], i) => chu(d, cx, cy + (10 + i * 31) * s, 19 * s, m, 540 * s, 600));
+  chu("Phím mũi tên  •  Điện thoại: vuốt", cx, cy + 145 * s, 16 * s, "#93a4bd", 540 * s, 500);
+  g.globalAlpha = .65 + .35 * Math.sin(t * 4); chu("▶  Nhấn Enter (hoặc chạm) để bắt đầu", cx, cy + 190 * s, 23 * s, "#fff", 540 * s); g.globalAlpha = 1;
+}
+
+function veHet(dt) {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = "#121a29"; g.fillRect(0, 0, W, H);
+  g.drawImage(nen, OX, OY, T * cot, T * dong);
+  g.save(); g.translate(OX, OY); g.scale(T, T);
+  veNuoc();
+  g.strokeStyle = "#cfe6ff66"; g.lineWidth = .03;
+  for (const v of vong) if (duong(Math.floor(v.x), Math.floor(v.y))) { g.globalAlpha = 1 - v.a; g.beginPath(); g.ellipse(v.x, v.y, v.a * .24, v.a * .16, 0, 0, 6.29); g.stroke(); }
+  g.globalAlpha = 1;
+  veDich(); veXe(dt);
+  for (const v of ve) { g.globalAlpha = 1 - v.a; tron(g, v.x, v.y, .055, v.m); }
+  g.globalAlpha = 1; g.restore();
+  g.fillStyle = "#1b2a4a2e"; g.fillRect(0, 0, W, H);
+  veMua();
+  if (chop > 0) { g.fillStyle = `rgba(220,235,255,${chop * chop * .28})`; g.fillRect(0, 0, W, H); }
+  if (pha === "mo") return veMo();
+  hop(g, 6, 6, W - 12, 40, 10, "#0b1322dd");
+  chu(`Màn ${man + 1}/3 · ${MAN[man].ten}`, W * .27, 26, 16, "#fff", W * .48);
+  chu(coHang ? "📦 Giao cho khách!" : "🛵 Đi lấy hàng!", W * .66, 26, 16, coHang ? "#7dff9b" : "#ffb04a", W * .28);
+  chu(`⏱ ${tong.toFixed(1)}s`, W * .9, 26, 15, "#9fd8ff", W * .16);
+  if (pha === "choi" && !chay) chu("Coi đường trước đi, lăn bánh là nước bắt đầu dâng", W / 2, H - 15, 15, "#ffd54a", W - 16);
+  if (pha === "xong" && tPha > .25) bang("Giao xong! 🎉", "Khách cho 5 sao. Đơn kế tiếp đang nổ…", `Qua màn ${man + 2}`, "#7dff9b");
+  if (pha === "thua" && tPha > .45) bang("Thua rồi!", lyDo, "Nhấn Enter (hoặc chạm) để chơi lại màn này", "#ff7a7a");
+  if (pha === "thang" && tPha > .4) bang("Shipper huyền thoại! 🏆", `Giao đủ 3 đơn giữa mùa ngập trong ${tong.toFixed(1)} giây.`, "Nhấn Enter để chạy lại từ đầu", "#ffcf24");
+}
+
+window.game = {
+  banDo: () => map.map((r, y) => r.map((c, x) => c === "#" ? "#" : ngap(x, y) ? "~" : c).join("")),
+  trangThai: () => ({ man: man + 1, x: P.x, y: P.y, coHang, thang: pha === "thang", thua: pha === "thua" })
+};
+
+for (let i = 0; i < 260; i++) hat.push({ x: Math.random(), y: Math.random() });
+napMan(0);
+let truoc = performance.now();
+(function lap(now) {
+  const dt = Math.min(.05, Math.max(0, (now - truoc) / 1000)); truoc = now;
+  capNhat(dt); veHet(dt);
+  requestAnimationFrame(lap);
+})(truoc);
+</script>
+</body>
+</html>
+EOF
+mkdir -p ../thu && cat > ../thu/giai.mjs <<'EOF'
+// Tính nhịp bấm chậm nhất mà vẫn còn đường thắng, cho từng màn
+import fs from "node:fs";
+const s = fs.readFileSync(process.argv[2], "utf8");
+const MAN = eval(s.slice(s.indexOf("const MAN = [") + 12, s.indexOf("const HUONG")).trim().replace(/;$/, ""));
+const D = [[1,0],[-1,0],[0,1],[0,-1]];
+for (const m of MAN) {
+  const b = m.ban, lut = new Map();
+  if (new Set(b.map(r => r.length)).size > 1) throw "lệch dòng " + m.ten;
+  const tim = c => { for (let y = 0; y < b.length; y++) { const x = b[y].indexOf(c); if (x >= 0) return [x, y]; } };
+  for (const [c, tre] of Object.entries(m.cong)) {
+    const q = [[...tim(c), 0]], da = new Set([String(tim(c))]);
+    for (const [x, y, n] of q) { const id = `${x},${y}`; lut.set(id, Math.min(lut.get(id) ?? 1e9, n ? tre + n * m.buoc : 0));
+      for (const [dx, dy] of D) { const k = [x+dx, y+dy]; if (b[k[1]][k[0]] !== "#" && !da.has(String(k))) { da.add(String(k)); q.push([...k, n+1]); } } }
+  }
+  const giai = nhip => { const q = [[...tim("S"), 0, 0]], da = new Set();
+    for (const [x, y, h, n] of q) for (const [dx, dy] of D) {
+      const nx = x+dx, ny = y+dy, c = b[ny][nx], t = n * nhip; // ô thứ n+1 vào lúc n*nhip
+      if (c === "#" || (c !== "H" && c !== "K" && t + nhip >= (lut.get(`${nx},${ny}`) ?? 1e9))) continue;
+      const hh = h || +(c === "H"); if (hh && c === "K") return n + 1;
+      const id = `${nx},${ny},${hh}`; if (!da.has(id)) { da.add(id); q.push([nx, ny, hh, n+1]); } } };
+  let toi = 0; for (let n = .13; n < 2; n += .01) if (giai(n)) toi = n;
+  console.log(m.ten, "| ngắn nhất không nước:", giai(0), "bước | chậm nhất còn thắng:", toi.toFixed(2), "s/bước | ở 0.13:", giai(.13));
+}
+EOF
+node ../thu/giai.mjs index.html; mkdir -p ../thu/anh; ANH=$PWD/../thu/anh node kiem_tra.mjs
+```
+
+
+[Kết quả]
+Hẻm Bàn Cờ | ngắn nhất không nước: 22 bước | chậm nhất còn thắng: 0.29 s/bước | ở 0.13: 22
+Chợ Thị Nghè | ngắn nhất không nước: 54 bước | chậm nhất còn thắng: 0.25 s/bước | ở 0.13: 54
+Triều cường Bình Thạnh | ngắn nhất không nước: 56 bước | chậm nhất còn thắng: 0.17 s/bước | ở 0.13: 56
+màn 1: 15 x 11
+  ###############
+  #.....#......~#
+  #.###.#.###.#.#
+  #.###...###.#.#
+  #.###.#.###.#H#
+  #.....#.......#
+  ###.#.###.###.#
+  #...#.....#...#
+  #.#####.#.#.#.#
+  #.......#...#K#
+  ###############
+màn 2: 19 x 13
+  ###################
+  #...#.......#....H#
+  #.#.#.#####.#.###.#
+  #.#...#...#...#...#
+  #.###.#.#.#####.#.#
+  #.....#.#...~...#.#
+  ###.###.###.###.#.#
+  #...#.....#.#.....#
+  #.#.#.###.#.#.###.#
+  #.#...#.....#...#.#
+  #.#####.###.###.#.#
+  #K..........#....~#
+  ###################
+màn 3: 23 x 15
+  #######################
+  #.....#.....#.......#K#
+  #.###.#.###.#.#####.#.#
+  #.#.......#...#...#...#
+  #.#.#####.#####.#.###.#
+  #...#...#.......#.....#
+  ###.#.#.###.###.#####.#
+  #.....#..~..#.......#.#
+  #.###.#####.#.#####.#.#
+  #.#.......#...#...#...#
+  #.#.#####.#.###.#.###.#
+  #...#...#.......#.....#
+  #.###.#.#####.#####.#.#
+  #~....#.......#H....#~#
+  #######################
+ĐẠT: qua hết 3 màn, 132 bước, thua 0 lần
+
+
+[Bạn]
+Máy chơi thử qua được, nhưng nó bấm đều và không bao giờ lưỡng lự. Màn 3 chỉ cho chậm nhất 0,17 giây mỗi bước, người chơi thật khó mà qua. Đọc lại code mình còn thấy trên điện thoại mỗi lần vuốt chỉ đi được một ô. Mình sửa cả hai, rồi thử thêm thua/chơi lại và vuốt.
+
+```bash
+cd …/hop
+cat > ../thu/sua.py <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p,encoding="utf-8").read()
+def thay(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+# nước chậm lại cho người thật chơi kịp
+thay('buoc: 0.85, cong: { a: 2 }','buoc: 1.2, cong: { a: 4 }')
+thay('buoc: 0.66, cong: { a: 1.5, b: 6 }','buoc: 0.9, cong: { a: 3, b: 9 }')
+thay('buoc: 0.52, cong: { a: 1.5, b: 4, c: 7 }','buoc: 0.75, cong: { a: 3, b: 7, c: 11 }')
+# bấm rẽ sớm vẫn được nhớ; vuốt một cái chạy tới ngã rẽ
+thay('let hang = [], giu = [],','let truot = null, nho = 0, hang = [], giu = [],')
+thay('  hang.push(k);\n}','  hang.push(k); nho = .35; truot = null;\n}')
+thay('gioNgap = 0; hang = []; vong','gioNgap = 0; hang = []; truot = null; vong')
+thay('  if (k !== vuot) lenh(k);\n','  if (k !== vuot) { lenh(k); truot = k; }\n')
+thay('const k = hang.shift() || giu[giu.length - 1];\n    if (k) {','''const qua = d => duong(P.x + HUONG[d][0], P.y + HUONG[d][1]);
+    let k = giu[giu.length - 1] || (cham && vuot) || truot;
+    if (hang.length && (qua(hang[0]) || !k || nho <= 0)) k = hang.shift();
+    if (k) {''')
+thay('P.p = 0; chay = true; }\n','''P.p = 0; chay = true;
+        // vuốt: tới ngã rẽ, quán hoặc khách thì dừng
+        const re = [[dy, dx], [-dy, -dx]].some(([a, b]) => duong(nx + a, ny + b));
+        if (re || map[ny][nx] === "H" || map[ny][nx] === "K") truot = null;
+      } else truot = null;
+''')
+thay('  t += dt; tPha += dt;\n','  t += dt; tPha += dt; nho -= dt;\n')
+thay('cham = { x: e.clientX, y: e.clientY, da: true }; // giữ ngón tay thì chạy tiếp','cham = { x: e.clientX, y: e.clientY, da: true }; // giữ ngón tay thì chạy luôn qua ngã rẽ')
+open(p,"w",encoding="utf-8").write(s)
+EOF
+python3 -I ../thu/sua.py index.html && node ../thu/giai.mjs index.html
+cat > ../thu/them.mjs <<'EOF'
+import { createRequire } from "node:module"; import path from "node:path";
+const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
+const b = await chromium.launch(), loi = [];
+const mo = async (o) => { const c = await b.newContext(o), p = await c.newPage(); p.on("pageerror", e => loi.push(String(e))); await p.goto("file://" + path.resolve("index.html")); await p.waitForTimeout(500); return [c, p]; };
+const tt = p => p.evaluate(() => window.game.trangThai());
+let [c, p] = await mo({ viewport: { width: 1280, height: 720 } });
+await p.keyboard.press("Enter"); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(25000);
+console.log("đứng yên:", await tt(p)); await p.screenshot({ path: "../thu/anh/thua.png" });
+await p.keyboard.press("Enter"); await p.waitForTimeout(300); console.log("chơi lại:", await tt(p));
+await p.keyboard.down("ArrowRight"); await p.waitForTimeout(900); await p.keyboard.up("ArrowRight"); console.log("giữ phím:", await tt(p));
+[c, p] = await mo(devices["iPhone 13"]);
+const cdp = await c.newCDPSession(p), cham = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+await cham("touchStart", 200, 300); await cham("touchEnd"); await p.waitForTimeout(400);
+await p.screenshot({ path: "../thu/anh/dt.png" });
+console.log("đt trước:", await tt(p));
+await cham("touchStart", 200, 300); await cham("touchMove", 200, 360); await cham("touchEnd"); await p.waitForTimeout(900);
+console.log("vuốt xuống:", await tt(p));
+console.log("lỗi:", loi); await b.close();
+EOF
+node ../thu/them.mjs; ANH=$PWD/../thu/anh node kiem_tra.mjs
+```
+
+
+[Kết quả]
+Hẻm Bàn Cờ | ngắn nhất không nước: 22 bước | chậm nhất còn thắng: 0.48 s/bước | ở 0.13: 22
+Chợ Thị Nghè | ngắn nhất không nước: 54 bước | chậm nhất còn thắng: 0.36 s/bước | ở 0.13: 54
+Triều cường Bình Thạnh | ngắn nhất không nước: 56 bước | chậm nhất còn thắng: 0.27 s/bước | ở 0.13: 56
+đứng yên: { man: 1, x: 2, y: 1, coHang: false, thang: false, thua: true }
+chơi lại: { man: 1, x: 1, y: 1, coHang: false, thang: false, thua: false }
+giữ phím: { man: 1, x: 5, y: 1, coHang: false, thang: false, thua: false }
+đt trước: { man: 1, x: 1, y: 1, coHang: false, thang: false, thua: false }
+vuốt xuống: { man: 1, x: 1, y: 5, coHang: false, thang: false, thua: false }
+lỗi: []
+màn 1: 15 x 11
+  ###############
+  #.....#......~#
+  #.###.#.###.#.#
+  #.###...###.#.#
+  #.###.#.###.#H#
+  #.....#.......#
+  ###.#.###.###.#
+  #...#.....#...#
+  #.#####.#.#.#.#
+  #.......#...#K#
+  ###############
+màn 2: 19 x 13
+  ###################
+  #...#.......#....H#
+  #.#.#.#####.#.###.#
+  #.#...#...#...#...#
+  #.###.#.#.#####.#.#
+  #.....#.#...~...#.#
+  ###.###.###.###.#.#
+  #...#.....#.#.....#
+  #.#.#.###.#.#.###.#
+  #.#...#.....#...#.#
+  #.#####.###.###.#.#
+  #K..........#....~#
+  ###################
+màn 3: 23 x 15
+  #######################
+  #.....#.....#.......#K#
+  #.###.#.###.#.#####.#.#
+  #.#.......#...#...#...#
+  #.#.#####.#####.#.###.#
+  #...#...#.......#.....#
+  ###.#.#.###.###.#####.#
+  #.....#..~..#.......#.#
+  #.###.#####.#.#####.#.#
+  #.#.......#...#...#...#
+  #.#.#####.#.###.#.###.#
+  #...#...#.......#.....#
+  #.###.#.#####.#####.#.#
+  #~....#.......#H....#~#
+  #######################
+ĐẠT: qua hết 3 màn, 132 bước, thua 0 lần
+
+
+[Bạn]
+Xong game **"Shipper Mùa Ngập"**, mở `index.html` rồi nhấn Enter là chơi. `node kiem_tra.mjs` báo **ĐẠT**: qua hết 3 màn, 132 bước, thua 0 lần.
+
+**Cách chơi**
+- **Máy tính:** bấm mũi tên để đi từng ô, giữ phím để chạy liên tục.
+- **Điện thoại:** vuốt một cái là xe chạy tới ngã rẽ thì dừng, giữ ngón tay thì chạy tiếp. Chạm thay cho Enter.
+- **Nước ngập:** nước lan từ miệng cống và chỉ bắt đầu dâng khi xe lăn bánh, nên bạn có thời gian coi đường trước.
+
+**Độ khó**
+
+Bản đầu máy chơi thử qua được, nhưng màn 3 quá gắt với người thật, nên mình cho nước dâng chậm lại. Theo script tính đường, nếu đi đúng đường và đều tay, bạn được phép chậm tối đa:
+
+| Màn | Mỗi bước tối đa |
+|---|---|
+| 1. Hẻm Bàn Cờ | 0,48 giây |
+| 2. Chợ Thị Nghè | 0,36 giây |
+| 3. Triều cường Bình Thạnh | 0,27 giây |
+
+Giữ phím thì xe đi 0,13 giây một ô. Đi lộn đường sẽ tốn thêm thời gian, nên bạn chơi thử rồi nói mình nếu thấy dễ hay khó quá.
+
+**Đã thử thêm:** đứng yên thì bị ngập và thua, Enter chơi lại đúng màn, giữ phím chạy được, và một cú vuốt xuống trên giả lập iPhone chạy đúng.
+
+**Chưa kiểm được**
+- **Hình ảnh:** mình chưa nhìn tận mắt, nên phần "đẹp, ra chất Sài Gòn mùa mưa" bạn cần mở lên xem. Trong game có mái tôn, mái ngói, bồn nước inox, bảng hiệu phở và cơm tấm, mưa với sấm chớp, ông shipper đội nón vàng chở thùng xanh.
+- **Điện thoại thật:** mình chỉ thử trên giả lập. Màn hình dọc thì bản đồ được xoay cho vừa; nếu xoay máy giữa chừng, bản đồ chỉ đổi chiều khi qua màn hoặc chơi lại.

@@ -1,0 +1,26 @@
+Tôi đã sửa xong cả 5 mục trong `hinh.js`. `kiem_tra.mjs` đạt (qua hết 3 màn, 86 bước, thua 0 lần) với bản `game.js` hiện có trong thư mục.
+
+**Tôi chưa nhìn được ảnh nào.** Tôi có chụp màn hình nhưng không có công cụ mở ảnh, nên mới chỉ kiểm bằng số đo. Màu sắc, bố cục và độ đẹp cần có người nhìn thử.
+
+1. **Chữ trên điện thoại** (cỡ thực ở màn 390px / 320px):
+
+   | Chữ | 390px | 320px |
+   |---|---|---|
+   | Số đếm ngược trên ô | khoảng 17px | khoảng 14px |
+   | Nhãn lấy/giao | khoảng 14px | khoảng 12px |
+   | Tên màn trên thanh | khoảng 12px | khoảng 10px |
+
+   Thanh thông tin, màn mở đầu, thua và thắng cũng to hơn. Tôi rút ngắn vài câu cho vừa, và phép đo không thấy chữ nào bị ép ngang.
+2. **Nước ngập** giờ màu xanh lam sáng, khác rõ với đường. Ví dụ màn 1: đường (73,82,94), nước (22,105,159).
+3. **Ba màn khác nhau**, ô đi được giữ nguyên:
+   - Màn 1: hẻm, ngày mưa.
+   - Màn 2: phố lớn chiều mưa, bảng hiệu ngân hàng và siêu thị, hàng cau.
+   - Màn 3: tối, có đèn đường và cửa sổ sáng, nhiều cây, mưa dày, chớp nhiều hơn.
+4. **Đếm ngược `s.choNuoc`** nằm trên thanh thông tin nên không che bản đồ. Trong 3 giây đó tên màn và đồng hồ tạm ẩn.
+5. **Kích thước** vẽ theo 720x576. Mở `index.html` ở 390px và 320px (có devicePixelRatio) không báo lỗi.
+
+**Còn một lỗi nhỏ:** nhãn to hơn nên tự chọn phía để tránh số đếm, nhưng vẫn có lúc che một số:
+- Màn 2: nhãn "GIAO ĐÂY" che số ở ô cột 7, dòng 10.
+- Màn 3: nhãn "LẤY HÀNG" che số ở ô cột 14, dòng 5.
+
+Nếu chơi thử thấy vướng thì có thể thu nhỏ nhãn một chút, đổi lại khó đọc hơn trên điện thoại.

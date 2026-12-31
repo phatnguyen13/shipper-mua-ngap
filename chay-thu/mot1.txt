@@ -1,0 +1,33 @@
+   0.0s  chu giao việc cho mot
+   1.6s  mot $ ls -la; cat kiem_tra.mjs; node --version (41 chữ)
+   1.6s  mot kiểm tra: ?
+  36.7s  mot $ cat > man.js <<'EOF' (3623 chữ)
+  97.3s  mot $ cat > index.html <<'EOF' (14423 chữ)
+ 121.6s  mot kiểm tra: ĐẠT: qua hết 3 màn, 117 bước, thua 0 lần
+ 134.1s  mot $ cat > /tmp/thu.cjs <<'EOF' (1892 chữ)
+ 171.5s  mot kiểm tra: ĐẠT: qua hết 3 màn, 117 bước, thua 0 lần
+ 181.2s  mot xong
+
+Làm xong game **Shipper Mùa Ngập**: mở `index.html` rồi nhấn Enter là chơi. Nhớ để `man.js` (bản đồ ba màn) cùng thư mục.
+
+**Đã kiểm**
+- `node kiem_tra.mjs`: **ĐẠT**, qua hết 3 màn, 117 bước, không thua lần nào.
+- Giả lập điện thoại: chạm để bắt đầu, vuốt đi 1 ô, vuốt giữ để chạy tiếp đều được.
+- Đứng yên chờ nước thì thua, nhấn Enter là chơi lại đúng màn đó.
+- Chạy khoảng 60 khung hình/giây trên trình duyệt thử, không có lỗi.
+
+**Trong game có**
+- Nhà mái tôn, bồn inox, bảng hiệu phở, cơm, sửa xe, cây xanh.
+- Mưa, chớp, nước đục dâng từng ô.
+- Ông shipper đội nón vàng, chở thùng hàng, có đèn pha và nước văng sau xe.
+- Ba đơn: cơm tấm (Quận 3), trà sữa (Bình Thạnh), bánh sinh nhật (Quận 7).
+
+**Chỗ mình tự quyết, bạn đổi được**
+- Nước chỉ bắt đầu dâng khi xe chạy bước đầu tiên, để người chơi kịp nhìn đường.
+- Miệng cống có số đếm ngược, ô sắp ngập thì nhấp nháy, để tính trước được.
+
+**Bạn nên thử tay**
+- **Hình ảnh:** mình có chụp màn hình nhưng chưa xem được ảnh, nên đẹp hay chưa bạn mở lên coi giúp.
+- **Độ khó:** màn 1 và 2 khá dễ, cứ đi đường ngắn nhất là qua. Màn 3 đi kiểu đó sẽ chết, phải chọn đường. Muốn hai màn đầu gắt hơn thì chỉnh `nguon` trong `man.js` cho nước lên sớm hơn.
+- **Điện thoại cầm dọc:** bản đồ nằm ngang nên ô hơi nhỏ, xoay ngang máy sẽ dễ nhìn hơn.
+ 187.2s  XONG 5 lần gọi model, 62033 token (viết ra 18486 ) {'mot': [5, 43547, 18486]}

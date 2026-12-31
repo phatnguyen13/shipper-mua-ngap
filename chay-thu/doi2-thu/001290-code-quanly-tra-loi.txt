@@ -1,0 +1,11 @@
+Xong cả 4 việc, tôi chỉ sửa `game.js`. `node kiem_tra.mjs` **ĐẠT**: qua hết 3 màn, 86 bước, thua 0 lần.
+
+1. **3 giây xem bản đồ:** `t` đứng ở 0 tới khi hết 3 giây hoặc xe đi bước đầu (bấm đâm vô tường không tính). `s.choNuoc` là số giây còn lại. Lúc tôi kiểm tra, `hinh.js` chưa dùng field này.
+2. **Bấm nhanh:** hàng đợi 6 lệnh, xoá khi thua, qua màn, chơi lại hoặc cửa sổ mất focus. 6 lần bấm cách nhau 50 ms hoặc 10 ms đều đi đủ 6 ô. Xe đứng yên thì `x,y` đổi ngay.
+3. **Giữ phím:** khoảng giữa các ô giờ là 133–151 ms, ô đầu không còn khựng. Nhấn 40, 100, 120 ms đều chỉ đi 1 ô.
+   - **Đổi lại:** ngưỡng tính là "giữ" giảm từ 180 ms còn 135 ms, nên ai nhấn một cái lâu hơn 135 ms sẽ đi 2 ô. Muốn đều thì ngưỡng không được dài hơn một bước (140 ms).
+4. **Điện thoại:** canvas lấp tối đa khung theo tỉ lệ 5:4 và đổi cỡ khi xoay máy. Độ phân giải theo `devicePixelRatio` (tối đa 3), ví dụ máy 390 px, dpr 3 được 1170×936.
+   - Khung hiển thị gần như không to hơn trước, cái được chủ yếu là nét.
+   - Cầm dọc vẫn còn trống trên dưới, vì bản đồ 5:4 đã chạm hết bề ngang.
+
+**`hinh.js`:** không thấy chỗ nào dựa vào `canvas.width/height`. Nó vẽ theo hằng số 720×576, còn lớp nền tự lấy tỉ lệ từ `getTransform` (tối đa 3). Tôi chưa xem hình bằng mắt, và chưa thử trên điện thoại thật.

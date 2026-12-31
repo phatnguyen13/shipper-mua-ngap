@@ -1,0 +1,5 @@
+Thư mục …/doi1/game. Sửa một lỗi trong game.js.
+Lỗi: người chơi có thể bị kẹt mà không thua. Ví dụ màn 1, đứng yên ở chỗ xuất phát hơn 60 giây thì nước vây lại, chỉ còn 4 ô đi được, không tới được H, muốn chơi lại phải tự chạy vào nước.
+Cách sửa: mỗi khi có ô mới ngập (và sau khi lấy hàng), tìm đường trên bản đồ hiện tại. Chưa có hàng mà từ chỗ shipper không tới được H, hoặc từ H không tới được K, thì thua. Có hàng mà không tới được K thì thua. Đang di chuyển giữa hai ô thì tính cho đúng, đừng xử thua oan.
+Chỉ sửa game.js (hoặc index.html nếu cần), không đụng man.js, hinh.js, kiem_tra.mjs. Nếu màn chữ thua cần biết lý do (kẹt đường hay chết máy) thì báo mình, đừng tự sửa hinh.js.
+Xong thì thử đúng trường hợp trên, chạy lại `node kiem_tra.mjs` rồi báo.

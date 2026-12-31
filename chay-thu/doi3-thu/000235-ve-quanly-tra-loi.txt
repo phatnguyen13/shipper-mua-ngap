@@ -1,0 +1,13 @@
+Mình viết xong `hinh.js` và chỉ ghi file đó. Chạy `node kiem_tra.mjs` với `game.js`, `index.html`, `man.js` hiện có thì **ĐẠT**: qua hết 3 màn, 122 bước, không thua lần nào, không có lỗi trên trang.
+
+**Hình có:**
+- **Phố:** mái tôn, mái ngói, bồn nước inox, cây, dù quán cóc, bảng hiệu tiếng Việt, dây điện.
+- **Trời mưa:** mưa ba lớp, giọt rơi thành vòng, chớp nhẹ ở màn 2 và 3.
+- **Nước:** ô ngập có gợn sóng và bọt ở mép. Ô sắp ngập nhấp nháy viền vàng cam, có biển cảnh báo.
+- **Shipper:** xoay theo hướng, có nón bảo hiểm, đèn pha, nước văng. Thùng trống hay có hàng nhìn khác nhau.
+- **Giao diện:** mũi tên chỉ chỗ lấy hàng hoặc khách, thanh thông tin trên cùng, đủ các màn hình bắt đầu, xong màn, thua, thắng.
+
+**Đã kiểm tới đâu:**
+- Mình đã xem hình màn bắt đầu, màn chơi, thua, xong màn và thắng.
+- Bot không thua lần nào, nên màn hình thua mới chỉ thử bằng dữ liệu giả.
+- `ve()` tốn khoảng 2–3 ms mỗi khung trên trình duyệt chạy ngầm. Mình chưa thử trên điện thoại thật.

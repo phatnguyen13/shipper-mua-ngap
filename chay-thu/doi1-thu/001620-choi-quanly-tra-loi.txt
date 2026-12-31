@@ -1,0 +1,31 @@
+**Tôi rút lại lỗi "màn 2 và 3 quá gắt" đã báo trước đó; đừng sửa `man.js` theo bảng cũ.** Đo lại trên bản hiện tại thì ra số khác hẳn, và tôi chưa rõ vì sao lần trước lệch.
+
+Còn **1 lỗi nặng**. `kiem_tra.mjs` đạt, không thấy lỗi console. **Tôi không xem được ảnh**, nên chưa kiểm được đẹp xấu, có ra Sài Gòn mùa mưa không, có phân biệt được đường/nhà/ngập/H/K không.
+
+**Lỗi: bấm hay vuốt một cái mà xe đi nhiều ô** (nặng, luật/điều khiển, `game.js`)
+- Đè mũi tên tới 130 ms thì đi 1 ô, 160–200 ms đi 2 ô, 300 ms đi 3 ô.
+- Vuốt xong còn để tay 150 ms đi 2–3 ô, 300 ms đi 3–4 ô. Vuốt chậm 90 px trong 450 ms đi 5 ô.
+- Vì sao: phím đang giữ chạy tiếp ngay khi hết một ô (0,14 s), ngón tay thì sau 0,18 s (`GIU_VUOT`). Người chơi dễ lỡ ngã rẽ hoặc lao xuống nước.
+- Gợi ý: đợi khoảng 0,25–0,3 s rồi mới cho chạy liên tục.
+
+**Độ khó: qua được cả ba, màn sau khó hơn.** Số giây được chần chừ lúc đầu, nếu đi đúng đường và không bấm nhầm:
+
+| Tốc độ | Màn 1 | Màn 2 | Màn 3 |
+|---|---|---|---|
+| 0,14 s/ô | khoảng 21 s | khoảng 7,5 s | 5,5 s |
+| 0,3 s/ô | 20,5 s | khoảng 7,4 s | 3,35 s |
+| 0,5 s/ô | 20 s | 4 s | 0,95 s |
+
+Bảng là số tính từ bản đồ. Tôi đối chiếu bằng phím thật ở 0,3 s/ô, quanh các mốc đó, và kết quả khớp. Màn 3 đúng là chờ được khoảng 5 giây nếu đi 0,25 s/ô trở xuống. Người đi chậm hơn thì gắt hơn, chủ chơi thử rồi quyết.
+
+**Đã thử, ổn**
+- **Bị nước vây:** đứng yên ở màn 1 và 3 thì thua khi đường bị cắt (khoảng 21,5 s và 6 s). Màn 2 thua lúc nước tới chỗ đứng (7,5 s).
+- **Enter và qua màn:** thua thì chơi lại đúng màn, xong màn tự qua, thắng hết rồi Enter về màn 1.
+- **Điện thoại giả lập, dọc và ngang:** chạm để bắt đầu được, vuốt ngoài khung vẫn ăn, trang không cuộn.
+- **Bấm dồn 200 phím:** không lỗi.
+
+**Chưa chắc**
+- **Chữ khi cầm dọc:** tính theo cỡ trong code thì chữ chính khoảng 11–13 px, chữ bảng hiệu trang trí chỉ 4–6 px. Tôi bỏ mức "lỗi" đã báo trước, cần người nhìn trên máy thật. Việc chữ đè hay tràn tôi chưa đo lại trên bản mới.
+- **Chuyển tab:** phép thử đủ dài (30 giây, giả lập) chỉ chạy trên bản cũ, khi đó nước không dâng lén. Trên bản mới chưa kết luận được.
+
+Ảnh để chủ tự nhìn ở `/tmp/choi/anh/`. Tôi không sửa file nào trong thư mục game.

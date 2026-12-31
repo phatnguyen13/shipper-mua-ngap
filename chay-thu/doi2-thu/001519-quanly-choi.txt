@@ -1,0 +1,13 @@
+Chơi thử lại BẢN CUỐI "Shipper Mùa Ngập" ở …/doi2/game. CHỈ BÁO LỖI, không sửa file nào; script và ảnh chụp để ngoài thư mục game. Lúc này không ai khác đang sửa file. Ghi md5 các file lúc bắt đầu và lúc xong.
+
+Chủ yêu cầu: game Sài Gòn mùa mưa nhìn từ trên, đi từng ô bằng mũi tên/vuốt; lấy hàng rồi giao khách; nước dâng, vô chỗ ngập là thua; phải tính đường trước; 3 màn khó dần, màn nào cũng qua được, tự qua màn; thua nhấn Enter chơi lại đúng màn đó; đẹp, mượt; mở index.html là chơi, không thư viện/mạng; window.game.banDo(), trangThai().
+
+Từ lần thử trước đã sửa: 3 giây xem bản đồ đầu mỗi màn (đồng hồ nước đứng tới khi hết 3 giây hoặc đi bước đầu), hàng đợi phím, ngưỡng giữ phím 220 ms, canvas theo devicePixelRatio, chữ to hơn, màu nước, ba màn khác cảnh, nhãn né số đếm ngược.
+
+Kiểm:
+1. `node kiem_tra.mjs`, báo nguyên văn.
+2. Chơi thật bằng phím từ màn mở đầu qua cả 3 màn tới màn thắng, rồi Enter chơi lại. Thua rồi Enter ở cả màn 2 và màn 3 (xác nhận đúng màn đó, có lại 3 giây xem bản đồ).
+3. Màn 3: đi đường ngắn nhất không nhìn nước phải thua; đường UUURRRRRRRRRRUUUUUUULLLLLLLLLLD ở 0,35 giây/ô phải thắng, cả khi chờ hết 3 giây xem bản đồ rồi chờ thêm 3 giây.
+4. Nhấn một cái 100-200 ms đi 1 ô; giữ thì chạy đều; bấm nhanh không mất; vuốt, chạm trên giả lập 390px và 320px, dọc và ngang.
+5. Hình: nhãn có che ông shipper, che ô đường quan trọng, nhảy chỗ gây rối mắt, hay đè chữ khác không; đếm ngược "Xem đường" hiện đúng; FPS, lỗi console, yêu cầu mạng. Nếu có công cụ mở ảnh thì tự nhìn ảnh; không có thì nói rõ, đừng đoán là đẹp.
+Báo từng lỗi: cách làm lại, mức nặng nhẹ, file nào; ghi rõ cái chưa thử được.

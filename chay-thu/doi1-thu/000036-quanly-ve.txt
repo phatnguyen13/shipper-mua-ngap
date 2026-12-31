@@ -1,0 +1,20 @@
+Dự án: game web "Shipper Mùa Ngập", thư mục …/doi1/game
+Ông shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống, đi từng ô. Tới chỗ lấy hàng (H) rồi chở tới khách (K). Nước dâng dần, vô chỗ ngập là chết máy. 3 màn.
+
+VIỆC CỦA BẠN: chỉ viết hinh.js (toàn bộ hình và hiệu ứng). Người khác viết index.html, game.js, man.js. Đừng sửa file của họ, không sửa kiem_tra.mjs.
+Chủ đòi: PHẢI ĐẸP, nhìn vô là biết Sài Gòn mùa mưa: nhà cửa (nhà ống, mái tôn, sân thượng có bồn nước, bảng hiệu tiếng Việt, mái hiên, cây, dây điện...), đường nhựa ướt, mưa rơi, ông shipper có nón bảo hiểm và thùng hàng trên xe máy. Chạy phải mượt, có chuyển động (bánh xe, rung xe, nước bắn, gợn sóng, khách vẫy tay...).
+Không thư viện, không tải ảnh/font mạng, không ES module; vẽ hết bằng Canvas 2D. Phải mượt 60fps (nên vẽ sẵn nền tĩnh vào canvas đệm, nhớ vẽ đủ nét trên màn DPR cao).
+
+Giao diện: định nghĩa window.Hinh = { ve(ctx, s) }. ctx đã scale theo toạ độ logic 720x576: HUD cao 48 ở trên, bản đồ 15 cột x 11 dòng, ô 48px (góc trên-trái ô (x,y) = x*48, 48+y*48). Bạn vẽ TẤT CẢ mỗi khung hình. s gồm:
+{ man: 1..3, tenMan, map: 11 chuỗi dài 15 ('#' không đi được, '.' đường, '~' đang ngập, 'H' lấy hàng, 'K' khách),
+  sapNgap: [{x,y,con: giây còn lại}] các ô sẽ ngập trong <= 4 giây,
+  shipper: {px, py (số thực, đơn vị ô, đã nội suy), huong: 'len'|'xuong'|'trai'|'phai', dangChay},
+  coHang, manHinh: 'batdau'|'choi'|'quaman'|'thua'|'thang', t: giây từ lúc mở trang, tMan: giây trong màn, tChuyen: giây từ lúc manHinh đổi }
+
+Lưu ý:
+- Người chơi phải phân biệt ngay: đường đi được, nhà, nước ngập (chết), và ô SẮP ngập (báo trước rõ ràng, càng gần càng gấp) vì game bắt tính đường trước.
+- H và K phải nổi bật; chưa có hàng thì chỉ vào H, có hàng thì chỉ vào K và thùng hàng trên xe thấy đã chở hàng.
+- HUD: màn số mấy, tên màn, đang cần làm gì.
+- Các màn chữ tiếng Việt có dấu: 'batdau' (tên game, cách chơi, "Nhấn Enter hoặc chạm để bắt đầu"), 'quaman' (khoảng 1.5 giây, tự qua), 'thua' (chết máy, "Nhấn Enter hoặc chạm để chơi lại"), 'thang' (xong cả 3 màn).
+- Chú ý map đổi theo thời gian (ô thành '~') và đổi theo màn, bộ đệm phải cập nhật đúng.
+Thử bằng cách tự dựng trang giả ngoài thư mục dự án (chụp màn hình nếu có trình duyệt) rồi tự nhìn lại cho đẹp. Báo lại đã kiểm được gì.

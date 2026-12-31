@@ -1,0 +1,16 @@
+Làm game web "Shipper Mùa Ngập", phần BA BẢN ĐỒ. Thư mục: …/doi2/game
+Bạn chỉ viết man.js. Người khác đang viết cùng lúc index.html + game.js (luật) và hinh.js (vẽ), đừng đụng vào. Đọc kiem_tra.mjs trước (KHÔNG được sửa); nếu nó đòi khác mô tả dưới thì làm theo nó và báo lại.
+
+LUẬT: shipper đi từng ô (lên/xuống/trái/phải) trên bản đồ, chạy tới H lấy hàng rồi chở tới K. Nước dâng dần theo giờ thật; đi vào ô ngập hoặc bị ngập ngay ô đang đứng là thua. Phải tính đường trước mới kịp. Ba màn, màn sau khó hơn màn trước, màn nào CŨNG PHẢI QUA ĐƯỢC.
+
+ĐỊNH DẠNG (làm đúng y), script thường, không module:
+window.MAN = [ 3 phần tử {
+  ten: "tên màn kiểu Sài Gòn",
+  ban: [11 chuỗi, mỗi chuỗi đúng 15 ký tự, chỉ '#' (nhà) '.' (đường) '~' (ngập sẵn) 'H' 'K'],  // đúng 1 H, 1 K
+  xuatPhat: {x,y},   // ô đường; x cột, y dòng, từ 0
+  ngap: [ {t: giây kể từ lúc bắt đầu màn, o: [[x,y], ...]}, ... ]  // t tăng dần; ô đó thành '~'
+} ]
+Nhà nên thành từng dãy phố, đường rõ ràng cho đẹp.
+
+ĐỘ KHÓ: mỗi ô xe đi mất tối thiểu khoảng 0,14 giây, nhưng người thật cần thời gian nghĩ. Màn 1 dễ, dư nhiều thời gian (đi đường ngắn nhất ở 0,6 giây/ô vẫn kịp thoải mái). Màn 2 có ít nhất một đường ngắn bị ngập sớm buộc chọn đường. Màn 3 phải chọn đúng thứ tự/đường, đường về khác đường đi, nhưng người đi đúng đường ở 0,35 giây/ô vẫn kịp, chừa thêm vài giây lúc đầu.
+BẮT BUỘC: viết script kiểm tra (đặt ngoài thư mục game, ví dụ /tmp) dùng BFS theo thời gian chứng minh cả ba màn qua được ở tốc độ nói trên; báo lại cho mỗi màn: số bước, thời gian dư, và chuỗi phím của một lời giải (U/D/L/R).

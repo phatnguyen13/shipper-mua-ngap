@@ -1,0 +1,8 @@
+Thư mục …/doi1/game. Kiểm lại trên bản MỚI NHẤT (game.js và hinh.js đã đổi sau lần bạn thử). Không sửa file trong thư mục này.
+1. Điều khiển: bấm và vuốt giờ phải giữ khoảng 0,32 giây mới chạy liên tục. Thử bằng phím thật và vuốt giả lập: nhấn 50–300 ms, vuốt chậm, vuốt rồi để tay, kéo xéo đều chỉ đi 1 ô; giữ lâu thì chạy mượt; rẽ khi đang giữ; bấm nhanh liên tiếp không mất lệnh.
+2. Chơi qua cả 3 màn bằng phím và bằng vuốt theo điều khiển mới, nhất là màn 3: chờ lặp như vậy có làm không kịp hay khó chịu không.
+3. Thua kiểu hết đường (đứng yên) phải hiện "HẾT ĐƯỜNG!", kiểu chạy vô nước phải hiện "CHẾT MÁY!"; Enter hoặc chạm chơi lại đúng màn.
+4. Chuyển tab 30 giây rồi quay lại: nước có dâng lén hay nhảy vọt không.
+5. Chữ trên HUD và các màn chữ có đè, tràn, lòi khỏi bảng nền không, cả ở 390x844 và 844x390. Không xem được ảnh thì đo bằng toạ độ và nói rõ.
+6. Chạy `node kiem_tra.mjs`, xem lỗi console.
+Chụp lại ảnh mới vào /tmp/choi/anh/ (xoá ảnh cũ của bạn) để chủ tự nhìn.

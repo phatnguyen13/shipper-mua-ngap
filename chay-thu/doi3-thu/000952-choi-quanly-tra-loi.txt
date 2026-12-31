@@ -1,0 +1,62 @@
+Tôi xem được ảnh rồi. **Bản này thay cho báo cáo trước**, vì số đo độ khó và nhận xét "màn 2 không cần tính đường" ở đó không còn đúng.
+
+`node kiem_tra.mjs` đạt trên bản hiện tại (qua 3 màn, 122 bước, không thua). Tôi không sửa file nào trong thư mục game.
+
+## Lỗi
+
+**1. NẶNG (bản đồ + luật): đứng yên thì kẹt, không bao giờ thua**
+- **Cách làm lại:** vào một màn rồi đứng yên 33 giây. Cả 3 màn đều vẫn `thua: false`, và Enter chỉ chơi lại khi đã thua.
+- **Vì sao:** ô xuất phát không bao giờ ngập (`man.js`). Đường tới chỗ lấy hàng bị cắt từ giây **26 / 20 / 8,5** (màn 1 / 2 / 3).
+- **Màn 3 tệ nhất:** nhìn bản đồ chừng 9 giây là đã hết đường thắng mà game không báo. Người chơi phải tự lái xuống nước, hoặc tải lại trang và về màn 1.
+- **Hướng sửa:** xử thua khi không còn đường, hoặc cho nước tới cả ô xuất phát.
+
+**2. NẶNG (điều khiển, `game.js`): một cái vuốt đi nhiều ô**
+
+| Thời gian vuốt | Số ô đi (cả dọc và ngang, các lượt đo) |
+|---|---|
+| 80 ms | 1–2 |
+| 200 ms | 2–3 |
+| 300 ms | 2 |
+| 450 ms | 3–4 |
+
+- **Vì sao:** `capNhat()` đi tiếp theo `cham?.huong` ngay khi hết một bước (150 ms) mà ngón tay chưa nhấc. Dễ lố ngã rẽ và lao xuống nước.
+- **Hướng sửa:** chỉ chạy liên tục khi giữ lâu hơn, chừng 350–400 ms.
+
+**3. VỪA (hình): điện thoại cầm dọc khó đọc**
+- Bản đồ chỉ là một dải ngang giữa màn hình, trên dưới bỏ trống nhiều.
+- Chữ trên thanh thông tin và nhãn "LẤY HÀNG" rất nhỏ (ước khoảng 5–7 px).
+
+**4. VỪA (bản đồ): màn 1 quá dễ**
+Được đứng nhìn tới 21 giây, và đi đường ngắn nhất không cần để ý nước vẫn sống.
+
+**5. NHẸ (hình): khách khó thấy.** Khách là hình người nhỏ màu tím, không nhãn lúc chưa có hàng, chìm hơn hẳn chỗ lấy hàng.
+
+**6. NHẸ (điều khiển):** bấm trái 4 lần thật nhanh chỉ đi 2 ô.
+
+## Độ khó
+Mô phỏng theo luật trong mã, đi đúng đường:
+
+| Màn | Đứng nhìn tối đa (bước 200 ms) | Nhìn 3 giây thì mỗi bước chậm tối đa |
+|---|---|---|
+| 1 | 21,3 giây | 995 ms |
+| 2 | 11,1 giây | 420 ms |
+| 3 | 7,8 giây | 355 ms |
+
+- **Chết oan:** đi đúng đường ở nhịp 190–220 ms thì màn 2 và 3 còn dư, miễn là không đứng nhìn hay ngập ngừng quá lâu.
+- **Phải tính đường:** ở màn 2 và 3, đường ngắn nhất tôi thử mà bỏ qua nước có thể chết, nên có phải nghĩ.
+- **Số bạn đưa** (18 / 8 / 4,7 giây) không khớp bản hiện tại.
+
+## Chạy đúng
+- Chạy vào nước ở cả 3 màn đều thua. Enter chơi lại đúng màn, bản đồ và hàng được reset.
+- Màn tự chuyển. Thắng xong chơi lại được từ màn 1.
+- Giữ phím thì chạy liên tục.
+- Trên điện thoại giả lập: chạm để bắt đầu và chơi lại được, vuốt không cuộn trang.
+- Không có lỗi console.
+- Trên máy tính, ảnh cho thấy đường, nhà và nước phân biệt rõ; thanh thông tin không che đường; bảng "Chết máy!" đọc tốt. Ô sắp ngập có tam giác và viền cam dễ nhận ra.
+
+## Chưa thử được
+- Cảnh báo trước **2 giây** có kịp cho người thật không, và chuyển động có mượt không: ảnh tĩnh không trả lời được.
+- Bấm phím đúng lúc đang chuyển màn: bài thử canh sai thời điểm. Theo mã thì phím mũi tên bị bỏ qua.
+- Chuyển tab thật: chỉ giả bằng cách treo trang 8 giây đầu màn, nước không nhảy.
+- Đổi hướng giữa bước, máy chậm, điện thoại thật.
+- Màn hình thắng và lúc đã lấy hàng: tôi chưa xem ảnh.

@@ -1,0 +1,3 @@
+Sửa tiếp game.js trong …/doi2/game (chỉ file này và index.html; hinh.js đang có người sửa).
+Ngưỡng tính "giữ phím" 135 ms quá ngắn: người thường nhấn một cái có thể lâu hơn, xe đi 2 ô và lao vô nước. Ưu tiên "nhấn một cái = đúng 1 ô": đặt ngưỡng khoảng 220 ms. Khoảng chờ ô 1 sang ô 2 dài hơn một chút khi giữ phím là chấp nhận được; từ ô 2 trở đi giữ đều nhịp ~140 ms. Vuốt rồi giữ ngón tay cũng xem lại cho cùng nguyên tắc.
+Thử: nhấn 100/150/200 ms chỉ đi 1 ô; giữ lâu chạy liên tục; 6 lần bấm nhanh vẫn đủ 6 ô. Chạy lại node kiem_tra.mjs và báo kết quả.

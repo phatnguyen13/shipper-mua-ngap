@@ -1,0 +1,17 @@
+Dự án: game web "Shipper Mùa Ngập", thư mục …/doi1/game
+Ông shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống, đi từng ô (4 hướng). Tới chỗ lấy hàng (H) rồi chở tới khách (K). Nước dâng dần, vô ô ngập là chết máy, thua màn.
+
+VIỆC CỦA BẠN: chỉ viết man.js (3 bản đồ). Người khác viết index.html, game.js, hinh.js. Đọc kiem_tra.mjs để biết nó đòi gì, KHÔNG sửa nó.
+
+Định dạng (file script thường, không module):
+window.MAN = [ {ten:"...", map:[11 chuỗi, mỗi chuỗi 15 ký tự, chỉ '#' '.' 'H' 'K'], batDau:{x,y}, lich:[ {t: giây, o:[[x,y],...]}, ... ]}, x3 ]
+- Đúng 1 H và 1 K mỗi màn. x là cột, y là dòng, từ 0. batDau là ô đường.
+- '#' là nhà (không đi được). Bản đồ giống phố/hẻm Sài Gòn, có nhiều khối nhà, nhiều đường vòng, ngõ cụt. Tên màn lấy tên khu/đường Sài Gòn.
+- Tới giây t (tính từ lúc màn bắt đầu) các ô trong o bị ngập vĩnh viễn. H, K không bao giờ ngập. Ô ngập chỉ là ô đường.
+- Xe đi mỗi ô mất 0.14 giây. Ô đang đứng mà ngập cũng thua. Game báo trước ô sắp ngập trong 4 giây.
+
+Yêu cầu:
+- Màn sau khó hơn màn trước. Màn nào cũng PHẢI qua được bằng người thật, gồm cả trên điện thoại vuốt (phản ứng chậm, nhìn đường vài giây trước khi đi).
+- Nước phải thật sự buộc tính đường trước: nhất là màn 2, 3, đường ngắn nhất hoặc đường dễ thấy nhất sẽ bị cắt nếu chậm hay đi sai thứ tự. Nước dâng dần từ từ, thấy được, không ập một lúc.
+- Gợi ý thời gian dư so với đường tối ưu: màn 1 ít nhất gấp 3, màn 2 khoảng gấp 2, màn 3 ít nhất gấp 1.6 và còn thêm ít nhất 3 giây suy nghĩ lúc đầu.
+- Viết script kiểm (BFS có tính thời gian ngập, để ngoài thư mục dự án) chứng minh từng màn qua được, kể cả khi chờ vài giây mới xuất phát và đi chậm hơn (ví dụ 0.25 giây/ô). Báo lại số liệu từng màn: đường tối ưu, chờ tối đa bao lâu vẫn kịp.

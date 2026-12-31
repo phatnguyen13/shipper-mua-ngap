@@ -1,0 +1,15 @@
+Đã thêm `s.lyDo` vào dữ liệu gửi cho `Hinh.ve`, chỉ sửa `game.js`. `node kiem_tra.mjs` báo **ĐẠT**: qua hết 3 màn, 109 bước, thua 0 lần.
+
+Tôi thử trong trình duyệt, đọc dữ liệu `Hinh.ve` nhận được:
+
+| Tình huống | `manHinh` | `lyDo` |
+|---|---|---|
+| Đang chơi | `choi` | `null` |
+| Đứng yên tới khi hết đường giao | `thua` | `'ket'` |
+| Chạy vô chỗ ngập | `thua` | `'chetmay'` |
+| Chơi lại sau mỗi kiểu thua | `choi` | `null` |
+| Qua màn, rồi vào màn kế | `quaman`, `choi` | `null` |
+
+Để thử nhanh kiểu chạy vô nước và qua màn, tôi đổi tạm bản đồ, lịch ngập trong bộ nhớ trình duyệt, không sửa file nào. `window.game.trangThai()` giữ nguyên.
+
+Lúc tôi xem `hinh.js` thì nó chưa đọc `lyDo`, nên thua kiểu `'ket'` vẫn có thể hiện "CHẾT MÁY!" cho tới khi người vẽ sửa xong. Tôi chưa xem màn hình thua sau khi có thay đổi của họ.

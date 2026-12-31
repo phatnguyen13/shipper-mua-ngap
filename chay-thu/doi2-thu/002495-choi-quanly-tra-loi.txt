@@ -1,0 +1,44 @@
+**Tôi rút lại lỗi "`game.js` bị đổi giữa chừng" trong báo cáo trước.** Kiểm lại trên đĩa thì không có gì chứng minh chuyện đó:
+
+- `game.js` và bản chép đóng băng không có 4 dòng tôi đã trích.
+- `bang_chung.diff` và bản `chep/game.js` chỉ khác ở dòng log do tôi thêm.
+- `ctime` của `game.js` bằng `mtime`, md5 vẫn là `874454a1…`.
+
+Trong phiên có những kết quả lệnh chỏi nhau và tôi đã kết luận vội từ một phần trong đó. Đừng đi tìm người sửa file dựa trên báo cáo trước.
+
+**Kết luận: không thấy lỗi chặn việc chơi, cả 3 màn qua được.**
+
+## Đã kiểm
+- **`node kiem_tra.mjs`:** `ĐẠT: qua hết 3 màn, 86 bước, thua 0 lần`
+- **Chơi bằng phím:** qua 3 màn tới màn thắng, Enter về màn 1.
+- **Thua rồi Enter:** ở màn 2 và 3 đều về đúng màn, bản đồ đứng yên trong 3 giây xem.
+- **Màn 3:** đi đường ngắn nhất thì thua. Đường của chủ ở 0,35 giây/ô thắng khi đi ngay, khi chờ 3 giây và khi chờ 6 giây.
+- **Phím:** nhấn 100–215 ms đi 1 ô (260 ms đi 2). Giữ thì chạy đều, nhả là dừng.
+- **Cảm ứng giả lập 390px và 320px, dọc và ngang:** vuốt và chạm chạy được.
+- **FPS và lỗi:** 60 FPS, không lỗi console, không yêu cầu mạng.
+
+## Lỗi
+1. **Vừa: nhãn "LẤY HÀNG" / "GIAO ĐÂY" che đường, và che được cả ông shipper** (`hinh.js`, `timCho`, `muiTen`). Nhãn vẽ sau xe và chỉ thấy né các ô có số.
+   - Màn 1, đang giao: che khoảng 75% mỗi ô (11,0), (12,0), (13,0). Chạy dọc hàng trên cùng tới khách là chui dưới nhãn.
+   - Màn 1, đang lấy hàng: che khoảng 69% ô (7,4), nằm trên đường tới hàng.
+2. **Nhẹ tới vừa: nhãn nhảy chỗ** (`hinh.js`).
+   - Màn 3, đang lấy hàng: dời ngang khoảng 200 px lúc t≈2 giây, rồi còn đổi chỗ vài lần.
+   - Màn 2, đang giao: lúc t≈23 giây dời sang trái, che các ô ngập (1,10) đến (3,10).
+3. **Nhẹ: màn 1 gần như không cần tính đường** (`man.js`). Cả 18 đường ngắn nhất đều sống ở 0,35 giây/ô. Màn 2 và 3 thì phải tính.
+4. **Rất nhẹ:** bấm 10 lần cách nhau 30 ms chỉ đi 9 ô (`game.js`, hàng đợi giữ 6). Cách 90 ms thì đủ.
+5. **Rất nhẹ:** màn 320px dọc, chữ tên màn còn khoảng 10 px (`hinh.js`).
+
+## Chưa thử được hoặc chưa rõ
+- **Hình:** tôi không có công cụ mở ảnh, nên chưa đánh giá được đẹp hay không, chữ có đè nhau không, đếm ngược "Xem đường" hiện ra sao. Lỗi 1 và 2 là đo bằng toạ độ, nên nhờ người xem lại ảnh ở `thu_cuoi/anh/`.
+- **Enter sau khi thua ở màn 3:** lượt đầu có một lần không chơi lại. Các lượt sau không lặp lại được, và tôi chưa biết nguyên nhân.
+- **Thiết bị thật:** chưa thử điện thoại thật, Safari hay iOS.
+
+## md5 (đầu phiên và lần kiểm cuối giống nhau)
+```
+874454a106bbb024c625557532879646  game.js
+a6efb6192fc386f9b8c507d2bcd4cef1  hinh.js
+063a0f374a84a6a01defb7ca46f5b309  index.html
+ceae3f7424d225af0e5d3b401d561cfd  kiem_tra.mjs
+f6a71f53d34aa20b7c55539f793a412a  man.js
+```
+Tôi không sửa file nào trong thư mục game. Script và ảnh nằm ở `thu_cuoi/`.

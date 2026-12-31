@@ -1,0 +1,17 @@
+Đã nâng ngưỡng giữ phím lên **220 ms**. Tôi chỉ sửa `game.js`, và `node kiem_tra.mjs` báo **ĐẠT: qua hết 3 màn, 86 bước, thua 0 lần**.
+
+Đo trong trình duyệt tự động, trên một đoạn đường thẳng không ngập:
+
+| Thao tác | Kết quả |
+|---|---|
+| Nhấn phím 100 / 150 / 200 ms | đúng 1 ô |
+| Giữ phím 1000 ms | chạy liên tục 7 ô |
+| Bấm nhanh 6 lần (cách nhau 20 ms và 60 ms) | đủ 6 ô |
+| Vuốt nhanh, hoặc vuốt chậm khoảng 450 ms | đúng 1 ô |
+| Vuốt rồi giữ 150 ms | đúng 1 ô |
+| Vuốt rồi giữ 1000 ms | chạy liên tục 7 ô |
+| Đang chạy mà ngón tay xê dịch | không khựng |
+
+- **Nhịp khi giữ:** ô 1 sang ô 2 mất khoảng 235 ms, từ đó mỗi ô trung bình khoảng 140 ms (dao động 133–151 ms theo khung hình).
+- **Vuốt:** có đổi thêm một chỗ. Thời gian giữ giờ tính từ lúc ngón tay ngừng lướt, nên vuốt chậm không còn bị tính là giữ.
+- **Giới hạn:** ai nhấn một cái lâu hơn 220 ms thì xe vẫn đi 2 ô. Phần vuốt tôi mới thử bằng sự kiện giả lập, chủ nên thử trên điện thoại thật.

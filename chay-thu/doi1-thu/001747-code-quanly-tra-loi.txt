@@ -1,0 +1,23 @@
+Đã sửa trong `game.js`: bấm hay vuốt bình thường giờ chỉ đi **1 ô**. `node kiem_tra.mjs` **ĐẠT**: qua hết 3 màn, 109 bước, thua 0 lần.
+
+**Số ô đo được** (Chromium, phím và cảm ứng giả lập, trên sân trống dựng riêng để đếm):
+
+| Thao tác | Số ô |
+|---|---|
+| Đè phím 50 / 130 / 160 / 200 / 250 / 300 ms | 1 |
+| Đè phím 450 / 700 / 1000 ms | 2 / 4 / 6 |
+| Vuốt rồi để tay thêm 0 / 150 / 250 / 300 ms | 1 |
+| Vuốt rồi để tay thêm 450 / 700 / 1000 ms | 3 / 4 / 6 |
+| Vuốt chậm 90 px trong 450 hoặc 900 ms rồi nhấc | 1 |
+| Kéo dài 400 px trong 600 ms | 1 |
+| Kéo xéo gần 45° | 1 |
+| Bấm nhanh 2 lần, hoặc vuốt nhanh 2 lần | 2 |
+
+**Chạy liên tục** (cả phím và vuốt): ô thứ hai tới sau khoảng 0,32 giây, sau đó mỗi ô cách nhau 133–150 ms, không khựng. Đổi hướng khi đang chạy thì rẽ luôn, không phải chờ lại.
+
+**Cách sửa:**
+- Phím và vuốt đều phải giữ đủ 0,32 giây mới lặp. Trước đó phím lặp ngay khi xong ô đầu.
+- Với vuốt, thời gian chờ tính từ lúc ngón tay đứng yên (xê dịch không quá 6 px).
+- Đang kéo theo một hướng mà muốn rẽ ngang/dọc thì phải lệch rõ, để kéo xéo không sinh nhiều lệnh.
+
+Tôi chưa thử trên điện thoại thật. Nếu chơi thấy chờ lâu quá hay nhạy quá thì chỉnh `CHO_LAP` ở đầu `game.js`.

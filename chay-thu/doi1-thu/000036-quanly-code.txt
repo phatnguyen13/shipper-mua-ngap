@@ -1,0 +1,28 @@
+Dự án: game web "Shipper Mùa Ngập", thư mục …/doi1/game
+Ông shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống. Mỗi màn: tới chỗ lấy hàng (H) rồi chở tới khách (K). Nước dâng dần, chạy vô chỗ ngập là chết máy, thua màn. Có 3 màn, màn sau khó hơn.
+
+VIỆC CỦA BẠN: viết index.html và game.js (luật chơi, điều khiển). KHÔNG viết man.js (người khác làm bản đồ) và hinh.js (người khác làm hình). Cần bản giả để thử thì để ngoài thư mục dự án.
+Đọc kiem_tra.mjs trước, TUYỆT ĐỐI không sửa. Nếu nó đòi gì trái với phần dưới thì làm cho đúng kiem_tra và báo rõ cho mình.
+
+Yêu cầu:
+- Mở index.html bằng file:// là chơi liền. Không thư viện, không tải mạng, không ES module. Nạp theo thứ tự: man.js, hinh.js, game.js.
+- Canvas logic 720x576 (HUD cao 48 ở trên, bản đồ 15 cột x 11 dòng, ô 48px), co giãn vừa màn hình máy tính và điện thoại, giữ tỉ lệ, nét trên màn DPR cao. Chặn trang cuộn khi bấm mũi tên hoặc vuốt.
+- Phím mũi tên đi từng ô; trên điện thoại vuốt. Mỗi ô mất 0.14 giây, di chuyển nội suy mượt, giữ phím thì chạy tiếp, nhớ được 1 lệnh bấm sớm (bấm nhanh liên tiếp không bị mất). Cân nhắc cách vuốt rồi giữ tay để chạy tiếp cho dễ chơi trên điện thoại.
+- Enter để bắt đầu; thua thì Enter chơi lại đúng màn đó; thắng hết thì Enter chơi lại từ đầu. Trên điện thoại chạm màn hình thay cho Enter.
+- Xong màn thì hiện thông báo khoảng 1.5 giây rồi tự qua màn kế.
+- Đồng hồ nước chỉ chạy khi đang chơi, tính từ lúc màn bắt đầu. Ô đang đứng (hoặc đang chạy vô) mà ngập cũng thua. Chuyển tab thì không để nước nhảy vọt.
+
+Dữ liệu từ man.js:
+window.MAN = [ {ten:"...", map:[11 chuỗi dài 15, gồm '#' '.' 'H' 'K'], batDau:{x,y}, lich:[ {t: giây, o:[[x,y],...]}, ... ]}, x3 ]
+Tới giây t thì các ô trong o thành '~'. H, K không bao giờ ngập.
+
+Gọi hinh.js mỗi khung hình: window.Hinh.ve(ctx, s), ctx đã scale theo toạ độ 720x576. Hinh vẽ TẤT CẢ, kể cả HUD và các màn chữ. s gồm:
+{ man: 1..3, tenMan, map: mảng chuỗi hiện tại (có '~', giữ 'H' 'K'), sapNgap: [{x,y,con: số giây còn lại}] cho MỌI ô sẽ ngập mà còn <= 4 giây,
+  shipper: {px, py (số thực, đơn vị ô, đã nội suy; góc trên-trái ô = px*48, 48+py*48), huong: 'len'|'xuong'|'trai'|'phai', dangChay},
+  coHang, manHinh: 'batdau'|'choi'|'quaman'|'thua'|'thang', t: giây từ lúc mở trang, tMan: giây trong màn, tChuyen: giây từ lúc manHinh đổi }
+
+Máy chơi thử cần window.game:
+- banDo(): mảng chuỗi của màn đang chơi: '#' không đi được, '.' đường, '~' đang ngập, 'H' lấy hàng, 'K' khách. Không có ký tự khác.
+- trangThai(): {man:1..3, x, y, coHang, thang, thua}; x cột, y dòng, từ 0, là số nguyên. thang chỉ true khi xong cả ba màn.
+
+Xong thì chạy `node kiem_tra.mjs` (có thể chưa đủ file của người khác, ghi rõ cái gì chưa kiểm được) và báo lại.

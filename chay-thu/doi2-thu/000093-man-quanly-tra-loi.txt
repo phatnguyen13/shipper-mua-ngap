@@ -1,0 +1,17 @@
+Đã viết xong `man.js` với ba màn: Hẻm Bàn Cờ, Nguyễn Hữu Cảnh triều cường và Thảo Điền ngập lút bánh. Đúng định dạng 15 x 11, mỗi màn một H và một K.
+
+Script BFS theo thời gian nằm ở `/tmp/man_kt/kt.js`, ngoài thư mục game. Theo script, cả ba màn đều qua được:
+
+| Màn | Tốc độ, chờ lúc đầu | Số bước | Thời gian dư (ngoài phần chờ) | Lời giải |
+|---|---|---|---|---|
+| 1 | 0,6 s/ô, 0 s | 24 | 34,3 s | `UUUUUUURRRRRRRUUURRRRRRR` |
+| 2 | 0,45 s/ô, 2 s | 37 | 6,1 s | `UUURRRRRRRRRRDDDRRRRDDDDLLLLLLLLLLDDD` |
+| 3 | 0,35 s/ô, 3 s | 31 | 3,2 s | `UUURRRRRRRRRRUUUUUUULLLLLLLLLLD` |
+
+- **Màn 2:** đường thẳng ở dòng 3 bị ngập từ giây thứ 2, nên người chơi phải vòng đường khác.
+- **Màn 3:** với người đi 0,35 s/ô và chờ 3 s, đường về ngắn nhất qua dòng 3 đã bị cắt, phải vòng lên dòng trên cùng. Đi 0,6 s/ô thì không qua được.
+- **Người chơi nhanh:** ở 0,14–0,3 s/ô, con bot mô phỏng theo cách đi của `kiem_tra.mjs` qua được cả ba màn. Vì vậy ở màn 3, người bấm nhanh vẫn đi được đường ngắn mà không cần tính trước.
+
+Mình chưa chạy `node kiem_tra.mjs` với game thật, chỉ mới kiểm tra bản đồ bằng script riêng.
+
+**Lưu ý cho người viết `game.js`:** mốc `t` tính từ lúc màn bắt đầu. Các số trên giả định xe đi được ít nhất nhanh bằng tốc độ trong bảng. Nếu game giới hạn mỗi ô lâu hơn 0,35 s thì màn 3 phải chỉnh lại.

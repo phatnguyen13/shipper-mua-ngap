@@ -1,0 +1,8 @@
+Sửa tiếp hinh.js trong …/doi2/game (chỉ file này). Người chơi thử đo được nhãn "LẤY HÀNG"/"GIAO ĐÂY" (timCho, muiTen):
+- Che ông shipper và đường: màn 1 đang giao che ~75% các ô (11,0), (12,0), (13,0); đang lấy hàng che ~69% ô (7,4).
+- Nhảy chỗ: màn 3 đang lấy hàng dời ngang ~200px lúc t≈2s rồi đổi thêm vài lần; màn 2 đang giao lúc t≈23s dời sang trái, che các ô (1,10) đến (3,10).
+Cần:
+1. Vị trí nhãn cố định trong suốt một chặng (một màn, trước hoặc sau khi lấy hàng), không nhảy theo số đếm. Ưu tiên đặt trên ô nhà '#' gần điểm đến, tránh mọi ô sẽ có số đếm trong màn đó.
+2. Ông shipper không bao giờ bị che: vẽ xe sau nhãn, hoặc làm nhãn mờ hẳn khi xe lại gần. Ô đường bị nhãn đè (nếu không tránh được) vẫn phải nhìn ra đường hay nước.
+3. Vẫn không đè số đếm ngược, chữ đọc được ở màn 390px.
+Quét lại mọi mốc thời gian cả 3 màn: nhãn đè số, số lần nhãn đổi chỗ trong mỗi chặng, nhãn đè ô đường nào. Chạy lại node kiem_tra.mjs và báo kết quả.

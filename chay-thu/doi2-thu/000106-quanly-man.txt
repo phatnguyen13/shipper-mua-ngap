@@ -1,0 +1,4 @@
+Chỉnh màn 3 trong …/doi2/game/man.js (chỉ sửa file này, giữ định dạng cũ; script kiểm tra của bạn ở /tmp/man_kt/kt.js).
+Chủ yêu cầu "phải tính đường trước mới kịp", màn nào cũng phải qua được. Hiện ở màn 3, người đi 0,14–0,3 giây/ô vẫn dùng được đường về ngắn nhất qua dòng 3, nên không cần tính gì.
+Cần: ở mọi tốc độ từ 0,14 đến 0,35 giây/ô, cứ đi đường ngắn nhất mà không để ý nước thì thua; chọn đúng đường thì vẫn qua được ở 0,35 giây/ô sau khi chờ 3 giây lúc đầu. Có thể đổi bố cục bản đồ, ví dụ để đoạn đường tắt ngập từ sớm hoặc ngập theo cách người chơi thấy trước được (game có cảnh báo đếm ngược ô sắp ngập). Không đụng màn 1, màn 2.
+Kiểm tra lại bằng BFS theo thời gian ở cả 0,14 / 0,2 / 0,3 / 0,35 giây/ô, chứng minh cả hai điều trên. Báo lại lời giải U/D/L/R và thời gian dư. Nếu không làm được cả hai thì ưu tiên qua được, và nói rõ vướng chỗ nào.

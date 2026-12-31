@@ -1,0 +1,20 @@
+Chơi thử game web "Shipper Mùa Ngập" trong thư mục …/doi3/game (index.html, game.js, hinh.js, man.js). Chỉ báo chỗ hư, KHÔNG sửa file nào trong thư mục đó. Script thử của bạn để ở thư mục tạm khác.
+
+YÊU CẦU CỦA CHỦ, đối chiếu từng ý
+1. Shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống, đi từng ô bằng phím mũi tên, điện thoại thì vuốt.
+2. Mỗi màn: tới lấy hàng rồi chở cho khách. Nước dâng dần, chạy vô chỗ ngập là chết máy, thua màn đó. Phải tính đường trước mới kịp.
+3. 3 màn, màn sau khó hơn, màn nào cũng qua được. Xong màn tự qua màn kế. Thua thì Enter chơi lại đúng màn đó.
+4. Đẹp, nhìn vô biết Sài Gòn mùa mưa: nhà cửa, đường, mưa, shipper có nón bảo hiểm với thùng hàng. Mượt, có chuyển động.
+5. Mở index.html (file://) là chơi liền, Enter để bắt đầu. Không thư viện, không tải gì trên mạng.
+6. window.game.banDo() trả mảng dòng chữ màn đang chơi ('#', '.', '~', 'H', 'K'); trangThai() trả { man: 1..3, x, y, coHang, thang, thua }, x cột, y dòng từ 0, thang chỉ true khi xong cả 3 màn.
+7. `node kiem_tra.mjs` phải đạt. Không sửa file đó.
+
+CẦN THỬ KỸ
+- Thua thật ở từng màn (chạy vô nước, và đứng yên chờ nước dâng tới), rồi Enter: đúng màn, reset bản đồ, hàng, đồng hồ.
+- Giữ phím, bấm nhanh, đổi hướng giữa bước, bấm lúc đang chuyển màn hay đang thua.
+- Giả lập điện thoại (khung dọc và ngang, cảm ứng): bắt đầu bằng chạm, vuốt đi được, vuốt không cuộn trang, chơi lại được, chữ đọc được.
+- Độ khó: bot kiểm tra đi nhanh và không phải nghĩ. Thử như người thật (nhìn bản đồ vài giây, mỗi bước 190-220ms, đôi lúc ngập ngừng, chọn đường bằng mắt). Theo tính toán, thời gian dư khoảng 18s / 8s / 4,7s. Màn 2 và 3 có chết oan khi đi đúng đường mà hơi chậm hay trên máy chậm không? Màn 1 đi đường ngắn nhất vẫn qua, có quá dễ không? Cảnh báo ô sắp ngập có thấy kịp không?
+- Chụp màn hình từng trạng thái và từng màn rồi XEM: chữ đè nhau, thanh thông tin che đường, phân biệt đường / ngập / sắp ngập / nhà, H và K, có hàng hay chưa.
+- Lỗi console, chuyển tab rồi quay lại (đồng hồ ngập có nhảy không).
+
+Báo từng lỗi: cách làm lại, mức nặng nhẹ, thuộc phần nào (luật/điều khiển, hình, bản đồ). Ghi rõ cái gì bạn chưa thử được.

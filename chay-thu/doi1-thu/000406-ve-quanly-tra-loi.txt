@@ -1,0 +1,18 @@
+Tôi viết xong `hinh.js`, nhưng **chưa nhìn tận mắt hình nào**: tôi có chụp ảnh mà ở đây chỉ đọc được chữ. Phần "đẹp chưa, nhìn ra Sài Gòn mùa mưa chưa" cần người mở `index.html` xem.
+
+**Đã vẽ**
+- **Phố:** nhà ống có mái tôn, mái ngói, sân thượng bồn nước, bảng hiệu tiếng Việt, mái hiên, cây, dây điện, đường nhựa ướt.
+- **Chuyển động:** mưa, gợn sóng, đồ trôi, bánh xe, rung xe, nước bắn, khách vẫy tay. Màn 2 và 3 trời tối hơn, có đèn pha; màn 3 có chớp.
+- **Ô sắp ngập:** viền nhấp nháy kèm số giây, đổi từ vàng sang cam rồi đỏ, càng gần càng gấp.
+- **Giao diện:** HUD và đủ bốn màn chữ.
+
+**Đã kiểm bằng số**
+- `node kiem_tra.mjs`: ĐẠT, qua 3 màn, 109 bước, thua 0 lần.
+- Game thật chạy khoảng 60 khung/giây (trình duyệt không màn hình, cỡ điện thoại, DPR 3). Trên trang giả, mỗi khung mất khoảng 2 ms ở DPR 1 và 9 ms ở DPR 3.
+- Màu trung bình của đường, nhà và nước khác nhau ở cả ba màn. Khi ô đổi loại, nền đệm cập nhật theo.
+- Đi vào nước thì thua, nhấn Enter chơi lại được, không thấy lỗi JavaScript.
+
+**Cần người làm `game.js` / `man.js` xem (tôi không sửa)**
+- **Người chơi có thể bị kẹt mà không thua.** Ở màn 1, đứng yên ở chỗ xuất phát hơn 60 giây thì nước vây lại, chỉ còn 4 ô đi được và không tới được chỗ lấy hàng. Ô đang đứng không bao giờ ngập, nên muốn chơi lại phải tự chạy vào nước. Có thể cho ngập luôn ô xuất phát, hoặc xử thua khi hết đường tới đích.
+
+**Nên thử trên điện thoại thật:** cả khung 720×576 bị thu nhỏ theo bề ngang, nên khi cầm dọc, chữ trên bảng hiệu và HUD có thể khó đọc.

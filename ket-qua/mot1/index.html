@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Shipper Mùa Ngập</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d1420;touch-action:none;user-select:none}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="man.js"></script>
+<script>
+"use strict";
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const T = 64, BUOC = 0.14;               // cỡ ô khi vẽ nền, giây mỗi bước
+const HUONG = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0] };
+let W, H, dpr, man = 0, m, ngapLuc, nen, x, y, tu, tien, goc, coHang, tt = "mo", tg = 0, choi = 0, daDi, cho = null, giu = null, giuTu = 0, dongHo = 0, chop = 0;
+let toe = [];
+const mua = Array.from({ length: 520 }, () => [Math.random(), Math.random(), .5 + Math.random() * .5]);
+
+function ngauNhien(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function hop(c, x, y, w, h, r, mau) { c.fillStyle = mau; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
+function tron(c, x, y, r, mau) { c.fillStyle = mau; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+function chu(s, x, y, co, mau, canh = "center", rong) { g.font = `bold ${co}px system-ui,sans-serif`; g.textAlign = canh; g.textBaseline = "middle"; g.fillStyle = mau; g.fillText(s, x, y, rong); }
+const laDuong = (a, b) => !!m.bd[b] && a >= 0 && a < m.bd[b].length && m.bd[b][a] !== "#";
+const tim = k => { for (let b = 0; b < m.bd.length; b++) { const a = m.bd[b].indexOf(k); if (a >= 0) return [a, b]; } };
+const ngap = (a, b) => choi >= ngapLuc[b][a];
+
+function veNha(c, px, py, r) {
+  const mai = ["#b5533c","#3f7f86","#8a8f99","#c98a3d","#6d5a8c","#4f7d55","#a8434f"];
+  hop(c, px, py, T, T, 0, "#2a3140");
+  const loai = r();
+  if (loai < .12) {                      // cây me, cây dầu
+    hop(c, px+2, py+2, T-4, T-4, 6, "#465046");
+    for (let i = 0; i < 9; i++) tron(c, px+16+r()*32, py+16+r()*32, 9+r()*9, ["#245c3b","#2f7248","#3c8552"][i%3]);
+    return;
+  }
+  const mau = mai[r()*mai.length|0];
+  hop(c, px+5, py+7, T-6, T-7, 4, "rgba(0,0,0,.35)");
+  hop(c, px+2, py+2, T-6, T-8, 4, mau);
+  c.strokeStyle = "rgba(0,0,0,.18)"; c.lineWidth = 2;
+  for (let i = 9; i < T-8; i += 7) { c.beginPath(); c.moveTo(px+2+i, py+3); c.lineTo(px+2+i, py+T-7); c.stroke(); }
+  hop(c, px+2, py+2, T-6, 6, 3, "rgba(255,255,255,.22)");
+  if (loai < .4) { tron(c, px+22, py+24, 12, "#c9d3da"); tron(c, px+22, py+24, 8, "#e9eef2"); tron(c, px+22, py+24, 3, "#9aa7b0"); } // bồn inox
+  else if (loai < .62) { hop(c, px+10, py+12, 16, 14, 2, "#ffd873"); hop(c, px+32, py+12, 16, 14, 2, "#33404f"); c.fillStyle = "#33404f"; c.fillRect(px+17, py+12, 2, 14); }
+  else if (loai < .82) {                 // bảng hiệu
+    const [s, b] = [["PHỞ","#c62828"],["CƠM","#1565c0"],["CAFE","#4e342e"],["TẠP HÓA","#2e7d32"],["SỬA XE","#e65100"],["BÁNH MÌ","#ad1457"]][r()*6|0];
+    hop(c, px+4, py+36, T-10, 17, 3, b); c.fillStyle = "#fff8d6"; c.font = "bold 12px system-ui"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, px+T/2-1, py+45, T-14);
+  } else { for (let i = 0; i < 3; i++) { hop(c, px+9+i*16, py+34, 10, 10, 3, "#7a4a32"); tron(c, px+14+i*16, py+32, 7, "#4c9a5b"); } }
+}
+
+function veNen() {
+  const cao = m.bd.length, rong = m.bd[0].length, r = ngauNhien(97 + man * 1000);
+  nen = document.createElement("canvas"); nen.width = rong*T; nen.height = cao*T;
+  const c = nen.getContext("2d");
+  for (let b = 0; b < cao; b++) for (let a = 0; a < rong; a++) {
+    const px = a*T, py = b*T;
+    if (m.bd[b][a] === "#") { veNha(c, px, py, r); continue; }
+    c.fillStyle = "#475063"; c.fillRect(px, py, T, T);
+    for (let i = 0; i < 26; i++) { c.fillStyle = r() < .5 ? "#525c70" : "#3e4657"; c.fillRect(px+r()*T, py+r()*T, 2, 2); }
+    if (r() < .45) { c.fillStyle = "rgba(160,190,225,.16)"; c.beginPath(); c.ellipse(px+14+r()*36, py+14+r()*36, 7+r()*12, 4+r()*6, r()*3, 0, 7); c.fill(); }
+    const ngang = laDuong(a-1,b) || laDuong(a+1,b), doc = laDuong(a,b-1) || laDuong(a,b+1);
+    c.fillStyle = "rgba(255,214,110,.55)";
+    if (ngang && !doc) c.fillRect(px+18, py+T/2-2, 28, 4);
+    if (doc && !ngang) c.fillRect(px+T/2-2, py+18, 4, 28);
+    c.fillStyle = "#9aa3ad";             // lề đường
+    if (!laDuong(a,b-1)) c.fillRect(px, py, T, 5);
+    if (!laDuong(a,b+1)) c.fillRect(px, py+T-5, T, 5);
+    if (!laDuong(a-1,b)) c.fillRect(px, py, 5, T);
+    if (!laDuong(a+1,b)) c.fillRect(px+T-5, py, 5, T);
+  }
+}
+
+function vaoMan(i) {
+  man = i; m = CAC_MAN[i]; ngapLuc = tinhNgap(m); [x, y] = tim("S");
+  tu = [x, y]; tien = 1; goc = 0; coHang = false; choi = 0; daDi = false; cho = null; toe = []; dongHo = 0;
+  veNen();
+}
+function batDau() {
+  if (tt === "mo" || tt === "thang") { vaoMan(0); tt = "choi"; }
+  else if (tt === "thua") { vaoMan(man); tt = "choi"; }
+}
+
+window.game = {
+  banDo: () => m.bd.map((d, b) => [...d].map((o, a) => o === "#" || o === "H" || o === "K" ? o : ngap(a, b) ? "~" : ".").join("")),
+  trangThai: () => ({ man: man + 1, x, y, coHang, thang: tt === "thang", thua: tt === "thua" }),
+};
+
+addEventListener("keydown", e => {
+  if (e.key === "Enter") { batDau(); e.preventDefault(); }
+  if (HUONG[e.key]) { e.preventDefault(); if (!e.repeat) { cho = giu = e.key; giuTu = tg; } }
+});
+addEventListener("keyup", e => { if (e.key === giu) giu = null; });
+addEventListener("blur", () => { giu = cho = null; });
+let cham = null;                          // vuốt; giữ ngón tay thì xe chạy tiếp
+addEventListener("pointerdown", e => { cham = [e.clientX, e.clientY, false]; });
+addEventListener("pointermove", e => {
+  if (!cham) return;
+  const dx = e.clientX - cham[0], dy = e.clientY - cham[1];
+  if (Math.hypot(dx, dy) < 24) return;
+  const k = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "ArrowRight" : "ArrowLeft") : (dy > 0 ? "ArrowDown" : "ArrowUp");
+  if (k !== giu || !cham[2]) { cho = giu = k; giuTu = tg; }
+  cham = [e.clientX, e.clientY, true];
+});
+addEventListener("pointerup", () => { if (cham && !cham[2]) batDau(); cham = null; giu = null; });
+addEventListener("pointercancel", () => { cham = null; giu = null; });
+
+function capNhat(dt) {
+  tg += dt;
+  if (Math.random() < dt / 7) chop = 1;
+  chop = Math.max(0, chop - dt * 4);
+  tien = Math.min(1, tien + dt / BUOC);
+  if (tt === "xong") {
+    dongHo += dt;
+    if (dongHo > 1.7) { vaoMan(man + 1); tt = "choi"; }
+  }
+  if (tt !== "choi") return;
+  if (daDi) choi += dt;
+  if (tien >= 1) {
+    if (m.bd[y][x] === "H" && !coHang) coHang = true;
+    if (m.bd[y][x] === "K" && coHang) { tt = man === 2 ? "thang" : "xong"; dongHo = 0; giu = cho = null; return; }
+    const k = cho || (giu && tg - giuTu > .17 ? giu : null);
+    cho = null;
+    if (k) {
+      const [dx, dy] = HUONG[k]; goc = Math.atan2(dy, dx);
+      if (laDuong(x+dx, y+dy)) { tu = [x, y]; x += dx; y += dy; tien = 0; daDi = true; }
+    }
+  }
+  if (ngap(x, y)) { tt = "thua"; giu = cho = null; }
+}
+
+function veNuoc(cs) {
+  for (let b = 0; b < m.bd.length; b++) for (let a = 0; a < m.bd[0].length; a++) {
+    if (!".S".includes(m.bd[b][a])) continue;
+    const px = a*T, py = b*T, con = ngapLuc[b][a] - choi;
+    if (con <= 0) {
+      g.globalAlpha = Math.min(1, .35 - con);
+      g.fillStyle = "rgba(122,112,78,.9)"; g.fillRect(px, py, T, T);
+      g.strokeStyle = "rgba(230,225,190,.55)"; g.lineWidth = 2.5;
+      for (let i = 0; i < 2; i++) { const o = Math.sin(tg*2.2 + a*1.7 + b + i*3) * 8; g.beginPath(); g.moveTo(px+12+o, py+20+i*24); g.quadraticCurveTo(px+22+o, py+13+i*24, px+32+o, py+20+i*24); g.quadraticCurveTo(px+42+o, py+27+i*24, px+52+o, py+20+i*24); g.stroke(); }
+      g.globalAlpha = 1;
+    } else if (daDi && con < 2.5) {       // sắp ngập: nước ri lên, nhấp nháy
+      g.fillStyle = `rgba(214,170,70,${(.18 + .14*Math.sin(tg*9)) * (1 - con/3)*1.6})`; g.fillRect(px+4, py+4, T-8, T-8);
+      tron(g, px+T/2, py+T/2, (2.5-con)*9, "rgba(122,112,78,.75)");
+    }
+  }
+  // miệng cống: chỗ nước sẽ trào lên, có đếm ngược
+  for (const [a, b, tre] of m.nguon) {
+    const px = a*T+T/2, py = b*T+T/2, con = tre - choi;
+    if (con <= 0) { g.strokeStyle = "rgba(240,235,200,.6)"; g.lineWidth = 2; const p = (tg*1.2) % 1; g.globalAlpha = 1-p; g.beginPath(); g.arc(px, py, 6+p*24, 0, 7); g.stroke(); g.globalAlpha = 1; continue; }
+    tron(g, px, py, 17, "#1d232e"); tron(g, px, py, 14, "#3b86c4");
+    chu(Math.ceil(con), px, py+1, 18, "#fff");
+  }
+}
+
+function veDiem() {
+  const nhay = Math.sin(tg*5) * 4;
+  for (const [k, hinh, ten, mau] of [["H","🏪","LẤY HÀNG","#f59e0b"],["K","🏠","KHÁCH","#22c55e"]]) {
+    const [a, b] = tim(k), px = a*T+T/2, py = b*T+T/2, can = (k === "H") !== coHang;
+    hop(g, a*T+4, b*T+4, T-8, T-8, 10, mau);
+    if (can) { g.strokeStyle = "#fff"; g.lineWidth = 3; g.globalAlpha = .5+.5*Math.sin(tg*5); g.beginPath(); g.arc(px, py, 36, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    chu(hinh, px, py-4, 34, "#fff");
+    if (k === "H" && coHang) chu("✔", px+18, py-18, 24, "#fff");
+    const ly = b === 1 ? py+38 : py-38 + (can ? nhay : 0);
+    hop(g, px-42, ly-11, 84, 22, 11, "#111827"); chu(ten, px, ly, 13, mau);
+  }
+}
+
+function veShipper() {
+  const e = tien*tien*(3-2*tien), px = (tu[0] + (x-tu[0])*e)*T + T/2, py = (tu[1] + (y-tu[1])*e)*T + T/2;
+  const chet = tt === "thua", run = chet ? 0 : Math.sin(tg*40) * (tien < 1 ? 1.2 : .4);
+  if (tien < 1 && Math.random() < .7) toe.push([px - Math.cos(goc)*24, py - Math.sin(goc)*24, 0]);
+  toe = toe.filter(p => (p[2] += .035) < 1);
+  for (const [a, b, t] of toe) tron(g, a + Math.sin(a+t*9)*t*8, b + Math.cos(b)*t*8, 2+t*5, `rgba(205,225,245,${.5*(1-t)})`);
+  g.save(); g.translate(px, py);
+  if (!chet) { const den = g.createRadialGradient(0,0,8,0,0,110); den.addColorStop(0,"rgba(255,240,170,.45)"); den.addColorStop(1,"rgba(255,240,170,0)"); g.fillStyle = den; g.beginPath(); g.moveTo(0,0); g.arc(0,0,110,goc-.42,goc+.42); g.fill(); }
+  g.rotate(goc); g.translate(0, run);
+  tron(g, 2, 5, 19, "rgba(0,0,0,.25)");
+  hop(g, 14, -5, 15, 10, 5, "#15181f"); hop(g, -29, -5, 14, 10, 5, "#15181f");     // bánh xe
+  hop(g, -18, -10, 36, 20, 9, "#d62f3a"); hop(g, 10, -7, 12, 14, 6, "#ef5963");   // thân xe
+  hop(g, 13, -17, 5, 34, 2, "#232833"); tron(g, 23, 0, 4, "#fff6b0");
+  hop(g, -9, -13, 21, 26, 11, "#16a34a");                                         // áo mưa
+  hop(g, 4, -16, 12, 6, 3, "#15803d"); hop(g, 4, 10, 12, 6, 3, "#15803d");
+  hop(g, -30, -13, 20, 26, 4, "#0f766e"); hop(g, -28, -11, 16, 22, 3, "#14b8a6"); // thùng hàng
+  if (coHang) { hop(g, -24, -7, 8, 14, 2, "#fde68a"); g.fillStyle = "#b45309"; g.fillRect(-21, -7, 2, 14); }
+  tron(g, 3, 0, 10.5, "#facc15"); tron(g, 1, -3, 4, "rgba(255,255,255,.65)");       // nón bảo hiểm
+  hop(g, 9, -6, 4, 12, 2, "#1f2937");
+  g.restore();
+  if (chet) { g.fillStyle = "rgba(122,112,78,.6)"; g.beginPath(); g.ellipse(px, py+6, 30, 18, 0, 0, 7); g.fill(); chu("💨", px-20, py-24 - (tg*20%14), 24, "#fff"); chu("❗", px+14, py-30, 26, "#fff"); }
+}
+
+function bang(dong) {
+  const w = Math.min(W - 24, 520), cao = 46 + dong.length * 34, px = (W-w)/2, py = (H-cao)/2;
+  g.fillStyle = "rgba(6,10,20,.5)"; g.fillRect(0, 0, W, H);
+  hop(g, px, py, w, cao, 18, "rgba(17,24,39,.94)");
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 2; g.stroke();
+  dong.forEach(([s, co, mau], i) => chu(s, W/2, py + 38 + i*34, co, mau || "#e5e7eb", "center", w - 24));
+}
+
+function ve() {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = "#101828"; g.fillRect(0, 0, W, H);
+  const bw = nen.width, bh = nen.height, s = Math.min((W-12)/bw, (H-86)/bh), ox = (W-bw*s)/2, oy = 66 + (H-74-bh*s)/2;
+  g.save(); g.translate(ox, oy); g.scale(s, s);
+  g.drawImage(nen, 0, 0); veNuoc(); veDiem(); veShipper();
+  g.restore();
+  // trời tối, mưa, chớp
+  g.fillStyle = "rgba(20,35,75,.16)"; g.fillRect(0, 0, W, H);
+  const luong = m.mua, n = Math.min(mua.length, luong * 220 | 0);
+  g.strokeStyle = "rgba(190,215,255,.38)"; g.lineWidth = 1.2; g.beginPath();
+  for (let i = 0; i < n; i++) { const [a, b, v] = mua[i], py = ((b + tg*v*1.5) % 1) * (H+40) - 20, px = ((a*1.3*W - py*.22) % W + W) % W; g.moveTo(px, py); g.lineTo(px - 4*v, py + 18*v); }
+  g.stroke();
+  for (let i = 0; i < n/6; i++) { const p = (tg*2.3 + i*.37) % 1, lan = Math.floor(tg*2.3 + i*.37); g.strokeStyle = `rgba(200,225,255,${.35*(1-p)})`; g.beginPath(); g.ellipse((i*137.5 + lan*71) % W, (i*91.3 + lan*133) % H, p*9, p*4, 0, 0, 7); g.stroke(); }
+  if (chop > 0) { g.fillStyle = `rgba(220,230,255,${chop*.28})`; g.fillRect(0, 0, W, H); }
+  // thanh thông tin
+  hop(g, 6, 6, W-12, 52, 12, "rgba(10,15,28,.85)");
+  chu(`Màn ${man+1}/3 · ${m.ten} · ${m.quan}`, W/2, 21, 16, "#fff", "center", W-30);
+  chu(coHang ? `📦 Chở ${m.mon} qua cho khách` : `🏪 Chạy tới lấy ${m.mon}`, W/2, 43, 14, "#fcd34d", "center", W-30);
+  if (tt === "mo") bang([["SHIPPER MÙA NGẬP", Math.min(36, W/13), "#38bdf8"], ["Sài Gòn mưa, nước đang lên…", 17], ["🏪 Lấy hàng → 🏠 giao khách", 17], ["Số xanh là miệng cống: đếm ngược tới lúc trào", 14, "#93c5fd"], ["Chạy vô chỗ ngập là chết máy!", 15, "#fca5a5"], ["Phím mũi tên hoặc vuốt (giữ để chạy tiếp)", 14, "#9ca3af"], ["Nhấn Enter hoặc chạm để bắt đầu", 18, "#fde047"]]);
+  if (tt === "choi" && !daDi) { hop(g, W/2 - Math.min(W-20, 420)/2, H-34, Math.min(W-20, 420), 28, 14, "rgba(10,15,28,.85)"); chu("Tính đường đi! Nước chỉ dâng khi xe lăn bánh.", W/2, H-20, 14, "#fde047", "center", Math.min(W-40, 400)); }
+  if (tt === "xong") bang([["Giao xong! ⭐⭐⭐⭐⭐", 26, "#4ade80"], [`Khách nhận ${m.mon}, còn nóng hổi`, 16], ["Đơn kế tiếp đang tới…", 15, "#9ca3af"]]);
+  if (tt === "thua") bang([["Chết máy rồi!", 30, "#f87171"], ["Nước ngập tới bugi luôn anh ơi", 16], ["Nhấn Enter hoặc chạm để chơi lại màn này", 16, "#fde047"]]);
+  if (tt === "thang") bang([["Hết ca, về nhà thôi! 🎉", 28, "#4ade80"], ["Cả ba đơn đều tới tay khách giữa mùa ngập", 16], ["Nhấn Enter hoặc chạm để chơi lại", 16, "#fde047"]]);
+}
+
+function coLai() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cv.style.width = W+"px"; cv.style.height = H+"px"; }
+addEventListener("resize", coLai);
+coLai(); vaoMan(0);
+let truoc = performance.now();
+(function vong(t) { capNhat(Math.min(.05, Math.max(0, (t - truoc) / 1000))); truoc = t; ve(); requestAnimationFrame(vong); })(truoc);
+</script>
+</body>
+</html>

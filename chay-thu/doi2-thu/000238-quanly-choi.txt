@@ -1,0 +1,17 @@
+Chơi thử game "Shipper Mùa Ngập" bản đã ráp đủ ở …/doi2/game (index.html, game.js, hinh.js, man.js). CHỈ BÁO LỖI, không sửa file nào. Script tạm và ảnh chụp để ngoài thư mục game.
+
+YÊU CẦU CỦA CHỦ (soi từng ý)
+- Shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên, đi từng ô bằng phím mũi tên, điện thoại thì vuốt.
+- Mỗi màn: lấy hàng rồi chở cho khách. Nước dâng dần, vô chỗ ngập là chết máy, thua. Phải tính đường trước mới kịp.
+- Ba màn khó dần, màn nào cũng qua được. Xong tự qua màn kế. Thua nhấn Enter chơi lại đúng màn đó.
+- Phải đẹp, nhìn vô là biết Sài Gòn mùa mưa: nhà cửa, đường, mưa, shipper có nón bảo hiểm với thùng hàng. Chạy mượt, có chuyển động.
+- Mở index.html là chơi liền, Enter bắt đầu. Không thư viện, không tải gì trên mạng.
+- window.game.banDo() và trangThai() {man,x,y,coHang,thang,thua}; thang chỉ true khi xong cả ba màn.
+
+CẦN LÀM
+1. Chạy `node kiem_tra.mjs` (không sửa file này) và báo kết quả nguyên văn.
+2. Mở bằng file:// trong trình duyệt, chụp ảnh và TỰ NHÌN: màn mở đầu, đang chơi cả 3 màn, ô sắp ngập, đang chạy 4 hướng, có hàng/chưa, thua, qua màn, thắng. Soi chữ đè nhau, lỗi dấu tiếng Việt, ô đi được/không đi được có phân biệt rõ không, cảnh báo ngập có dễ thấy không, có đẹp và ra Sài Gòn không.
+3. Chơi bằng bàn phím thật (bấm, giữ) và giả lập điện thoại (vuốt, chạm, màn dọc lẫn ngang). Thử thua rồi Enter ở màn 2 và 3. Đo khung hình/giây, lỗi console, yêu cầu mạng.
+4. Độ khó: cả 3 màn qua được thật trong game. Màn 3: đi đường ngắn nhất mà không để ý nước thì phải thua; đường đúng UUURRRRRRRRRRUUUUUUULLLLLLLLLLD qua được ở 0,35 giây/ô sau khi chờ 3 giây. Cho biết người thường có thấy quá gắt hay quá dễ không.
+5. man.js từng có giờ sửa/dung lượng khác bất thường: đọc lại, xem còn đúng 3 màn, mỗi màn 11 dòng x 15, một H một K, ngap hợp lý, không có gì lạ.
+Báo từng lỗi: cách làm lại, mức nặng nhẹ, thuộc file nào. Ghi rõ cái gì chưa thử được.

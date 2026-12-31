@@ -1,0 +1,10 @@
+Thư mục …/doi1/game. Game web "Shipper Mùa Ngập" (mở index.html bằng file://, Enter hoặc chạm để bắt đầu, mũi tên hoặc vuốt để đi). Lượt kiểm trước của bạn bị đứt giữa chừng, giờ làm lại. KHÔNG sửa file nào trong thư mục này.
+Làm lần lượt, xong mục nào ghi ngay kết quả vào /tmp/choi/ketqua.md. Nếu file đó hay script cũ đã có sẵn thì đọc rồi làm tiếp, nhưng chỉ tin kết quả đo trên game.js và hinh.js hiện tại.
+1. `node kiem_tra.mjs`, lỗi console.
+2. Điều khiển: nhấn phím 50–300 ms, vuốt nhanh, vuốt chậm, vuốt rồi để tay tới 300 ms, kéo xéo đều chỉ đi 1 ô; giữ lâu thì chạy mượt sau khoảng 0,32 giây; rẽ khi đang giữ; bấm nhanh liên tiếp không mất lệnh.
+3. Chơi qua 3 màn bằng phím và bằng vuốt, nhất là màn 3: chờ lặp như vậy có làm không kịp không.
+4. Thua hết đường (đứng yên) phải hiện "HẾT ĐƯỜNG!", chạy vô nước phải hiện "CHẾT MÁY!"; Enter hoặc chạm chơi lại đúng màn; thắng hết rồi Enter về màn 1.
+5. Chuyển tab 30 giây rồi quay lại: nước không được dâng lén hay nhảy vọt.
+6. Chữ trên HUD và màn chữ có đè, tràn, lòi khỏi bảng nền không, ở khung máy tính, 390x844, 844x390. Không xem được ảnh thì đo bằng toạ độ và nói rõ.
+7. Chụp ảnh mới (3 màn và các màn chữ) vào /tmp/choi/anh/, xoá ảnh cũ của bạn.
+Báo từng lỗi: cách làm lại, mức nặng nhẹ, thuộc hình, luật hay bản đồ. Mục nào chưa kiểm được thì ghi rõ.

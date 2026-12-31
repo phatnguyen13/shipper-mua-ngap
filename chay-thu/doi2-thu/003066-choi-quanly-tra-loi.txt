@@ -1,0 +1,59 @@
+**Không thấy lỗi nào** trong ba mục được giao. Tôi không sửa file game nào; script tạm và ảnh chụp nằm ở `scratchpad/g/tam`, ngoài thư mục game.
+
+**1. `node kiem_tra.mjs`: ĐẠT (exit=0).** Nguyên văn:
+```
+màn 1: 15 x 11
+  ..............K
+  .###.##.##.###.
+  .###.##.##.###.
+  .......H.......
+  .###.##.##.###.
+  .###.##.##.###.
+  .###.##.##.###.
+  ...............
+  .###.##.##.###.
+  .###.##.##.###.
+  ............~~~
+màn 2: 15 x 11
+  ...............
+  .###.##.##.###.
+  .###.##.##.###.
+  ..............H
+  .###.##.##.###.
+  .###.##.##.###.
+  .###.##.##.###.
+  ...............
+  .###.##.##.###.
+  .###.##.##.###.
+  ....K...~~.....
+màn 3: 15 x 11
+  ...............
+  K###.##.##.###.
+  .###.##.##.###.
+  ...............
+  .###.##.##.###.
+  .###.##.##H###.
+  .###.##.##.###.
+  ...............
+  .###.##.##.###.
+  .###.##.##.###.
+  ..~............
+ĐẠT: qua hết 3 màn, 86 bước, thua 0 lần
+```
+
+**2. Thứ tự vẽ: xe không đè lên màn nào.**
+- Trong `veCanh` (`hinh.js`), thứ tự là `xe`, `mua`, `thanh`, `manHinh`, nên thanh thông tin và các màn hình đều vẽ sau xe.
+- Tôi so điểm ảnh khi có và không có xe ở hàng 0, 4, 5, 10, hướng xe quay lên. Thanh thông tin không lệch chút nào, kể cả khi xe ở hàng trên cùng.
+- Vùng thẻ thua, qua màn và thắng lệch tối đa 4/255. Đó là do nền thẻ trong suốt nhẹ (0.96), xe vẫn nằm dưới.
+- Màn mở đầu kiểm bằng đọc code: lớp phủ mờ 0.8 nằm trên xe, nên xe có thể thấy lờ mờ phía sau nhưng không đè lên chữ hay bảng.
+
+**3. Chơi trên Chrome không giao diện: chơi lại được cả 5/5 lần.**
+- Qua màn 1 (24 bước) và màn 2 (37 bước) bằng phím mũi tên.
+- Ở màn 3, lần nào cũng cho chạy vô ô ngập, chờ 0,6 giây rồi nhấn Enter. Cả 5 lần đều về lại chỗ xuất phát (0,10) của màn 3, hết trạng thái thua.
+- Console không có lỗi hay cảnh báo.
+
+**Chưa thử được:**
+- Chưa nhìn bằng mắt: ảnh có chụp nhưng tôi không xem được ở đây, nên chưa đánh giá đẹp, xấu hay độ mượt.
+- Chưa thử vuốt hoặc chạm trên điện thoại.
+- Chưa tự chơi thắng màn 3 trên trình duyệt; việc qua được màn 3 là theo `kiem_tra.mjs`.
+- Chưa so điểm ảnh lúc thanh đang đếm ngược. Theo code, thanh này tô đặc và vẽ sau xe.

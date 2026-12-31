@@ -1,0 +1,15 @@
+Chơi thử lại game "Shipper Mùa Ngập" trong …/doi3/game sau đợt sửa của cả ba phần. Chỉ báo chỗ hư, KHÔNG sửa file trong thư mục đó; script thử để ở thư mục tạm khác.
+
+Chạy kiểm tra: PLAYWRIGHT=/opt/node-tools/node_modules/playwright node kiem_tra.mjs (không sửa file này).
+
+YÊU CẦU CỦA CHỦ: shipper chạy xe máy ở Sài Gòn lúc mưa, nhìn từ trên, đi từng ô bằng mũi tên hoặc vuốt; lấy hàng rồi giao khách; nước dâng, chạy vô chỗ ngập là thua; phải tính đường trước; 3 màn khó dần và đều qua được; xong màn tự qua; thua nhấn Enter chơi lại đúng màn; đẹp, mượt; mở index.html là chơi, không tải mạng; window.game.banDo() và trangThai() {man, x, y, coHang, thang, thua}.
+
+KIỂM LẠI TỪNG LỖI ĐÃ SỬA
+1. Đứng yên hoặc bị nước cắt đường ở cả 3 màn: phải thua, hiện "Hết đường!", Enter/chạm chơi lại đúng màn. Đặc biệt tìm trường hợp xử thua OAN khi vẫn còn đường (cả trước và sau khi lấy hàng).
+2. Vuốt nhanh/chậm (80 đến 450ms): đúng 1 ô; chỉ giữ lâu sau khi vuốt (khoảng 400ms) mới chạy liên tục. Vuốt nhiều cái liên tiếp không mất cái nào.
+3. Bấm một phím 4 lần thật nhanh: đi đủ 4 ô; gặp tường thì không dồn bước lạ; thua/đổi màn thì hàng đợi bị xóa; giữ phím vẫn liên tục.
+4. Điện thoại dọc: có gợi ý xoay ngang (ngang và máy tính thì không), chữ đọc được, không đè nhau, thanh thông tin không che đường; xoay máy giữa chừng vẫn đúng.
+5. Khách nổi rõ, có nhãn "KHÁCH".
+6. Màn 1 giờ có chỗ phải đi vòng vì nước (quanh ô (11,6)-(11,7)): người thật thấy cảnh báo có kịp không, có chết oan không. Theo tính toán, dư sau 3 giây nhìn bản đồ (bước 190ms) là 11,4 / 8,4 / 4,7 giây; đo lại và ghi rõ cách đo.
+
+Chụp và XEM hình thật trong game (không chỉ ảnh ghép), nhất là lúc đã lấy hàng, màn thua cả hai kiểu, xong màn và thắng (đợi hết hiệu ứng hiện dần), ở máy tính và khung điện thoại dọc/ngang. Xem lỗi console. Báo từng lỗi: cách làm lại, mức nặng nhẹ, thuộc phần nào; ghi rõ cái gì chưa thử được.

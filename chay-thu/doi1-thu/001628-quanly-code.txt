@@ -1,0 +1,10 @@
+Thư mục …/doi1/game. Sửa lỗi nặng trong điều khiển (game.js): bấm hay vuốt một cái mà xe đi nhiều ô.
+Người chơi thử đo được:
+- Đè mũi tên tới 130 ms đi 1 ô, 160–200 ms đi 2 ô, 300 ms đi 3 ô.
+- Vuốt xong còn để tay 150 ms đi 2–3 ô, 300 ms đi 3–4 ô. Vuốt chậm 90 px trong 450 ms đi 5 ô.
+Cần đạt:
+- Bấm hoặc vuốt bình thường (kể cả nhấn phím tới khoảng 250 ms, hay vuốt chậm 450 ms rồi nhấc tay) chỉ đi đúng 1 ô.
+- Chỉ chạy liên tục khi cố ý giữ: chờ khoảng 0,3 giây rồi mới lặp. Với vuốt, tính từ lúc ngón tay đã dừng và vẫn giữ, để đoạn đang kéo chậm không bị tính là giữ. Một lần kéo dài theo cùng hướng không được sinh nhiều lệnh.
+- Đã chạy liên tục rồi thì đi mượt, không khựng giữa các ô, đổi hướng vẫn được.
+- Bấm nhanh liên tiếp vẫn không mất lệnh (nhớ 1 lệnh sớm).
+Chỉ sửa game.js (hoặc index.html). Thử đúng các mốc thời gian trên bằng phím và vuốt giả lập, chạy `node kiem_tra.mjs`, rồi báo số ô đi được ở từng mốc.

@@ -1,0 +1,12 @@
+Đã chạy lại trong thư mục tạm mới với `man.js` thật: `node kiem_tra.mjs` báo **ĐẠT**, qua hết 3 màn, 122 bước, thua 0 lần, có thấy nước dâng.
+
+**`hinh.js` vẫn là bản giả** vì trong thư mục game chưa có file thật. Nên phần hình và việc ráp với nó chưa được kiểm tra.
+
+Hai lần chạy hiện ra trước đó, mình không dựa vào, chỉ tính lần chạy lại này.
+
+Phần của mình là `index.html` và `game.js`. Mình không ghi `man.js`, `hinh.js` hay `kiem_tra.mjs`.
+
+**Khi có `hinh.js` thật, cần làm**
+- Chạy lại `node kiem_tra.mjs`.
+- Chơi tay một lượt trên máy tính và điện thoại, xem chuyển động có mượt, chữ có dễ đọc không.
+- Xem độ khó: con bot qua cả ba màn mà không thua lần nào, nhưng nó bấm đều và không phải nghĩ lâu như người. Lượt chạy này chưa cho biết ba màn có đủ căng và khó dần hay không.

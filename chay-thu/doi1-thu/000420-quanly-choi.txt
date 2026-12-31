@@ -1,0 +1,19 @@
+Thư mục …/doi1/game. Game web "Shipper Mùa Ngập". Bạn chơi thử và báo chỗ hư, KHÔNG sửa file nào; script và ảnh chụp để ngoài thư mục này.
+
+Chủ đòi:
+- Shipper chạy xe máy giao hàng ở Sài Gòn lúc mưa, nhìn từ trên xuống, đi từng ô bằng mũi tên, điện thoại thì vuốt.
+- Mỗi màn: tới lấy hàng rồi chở tới khách. Nước dâng dần, vô chỗ ngập là chết máy, thua màn. Phải tính đường trước mới kịp.
+- 3 màn, màn sau khó hơn, màn nào cũng qua được. Xong tự qua màn kế. Thua thì Enter chơi lại đúng màn đó.
+- Đẹp, nhìn vô biết ngay Sài Gòn mùa mưa: nhà cửa, đường, mưa rơi, shipper có nón bảo hiểm và thùng hàng. Chạy mượt, có chuyển động.
+- Mở index.html (file://) là chơi liền, Enter để bắt đầu. Không thư viện, không tải mạng.
+- window.game.banDo() và window.game.trangThai() ({man,x,y,coHang,thang,thua}; thang chỉ true khi xong cả ba).
+- `node kiem_tra.mjs` phải đạt (không sửa file này).
+
+Cần kiểm:
+1. Chụp ảnh từng màn và từng màn chữ rồi NHÌN ảnh: đẹp chưa, ra Sài Gòn mùa mưa chưa, phân biệt được đường/nhà/ngập/sắp ngập không, H, K, shipper có rõ không, chữ tiếng Việt có lỗi, đè hay tràn không. Nếu không xem được ảnh thì nói thẳng, đừng đoán.
+2. Chơi bằng phím thật và vuốt giả lập: khung máy tính và điện thoại 390x844 (dọc), 844x390 (ngang). Cầm dọc khung chỉ 390x312: chữ còn đọc được không, vuốt ngoài khung có ăn không, trang có bị cuộn không.
+3. Độ khó như người thật (chần chừ, đi chậm ~0.3 giây/ô, bấm nhầm), nhất là màn 3: lúc đầu chỉ được chờ khoảng 5 giây.
+4. Thua rồi Enter, thắng hết rồi Enter, chuyển tab, bấm liên tục, lỗi console.
+
+Người code đang sửa lỗi "bị nước vây kín mà không báo thua" trong game.js, khỏi báo lỗi đó; kiểm xong phần khác rồi thử lại nó nếu đã sửa.
+Báo từng lỗi: cách làm lại, mức nặng nhẹ, thuộc hình, luật hay bản đồ.

@@ -1,0 +1,6 @@
+Sửa trong …/doi2/game, chỉ index.html và game.js (người khác đang sửa hinh.js cùng lúc; không đụng man.js, kiem_tra.mjs).
+1. Vào mỗi màn (kể cả chơi lại, tự qua màn) cho người chơi 3 giây nhìn bản đồ: đồng hồ nước (t) đứng ở 0 cho tới khi hết 3 giây HOẶC người chơi đi bước đầu tiên, cái nào tới trước. Không chặn phím. trangThai vẫn là 'choi'. Đưa thêm vào s: choNuoc = số giây còn lại trước khi nước chạy (0 khi đã chạy). hinh.js sẽ vẽ đếm ngược từ field này.
+2. Bấm nhanh bị mất phím: 6 lần cách nhau 50 ms chỉ đi 3 ô. Cho xếp hàng đủ các lần bấm (hàng đợi ngắn, khoảng 6 lệnh; xoá khi thua/đổi màn). Trên bàn phím, x,y khi xe đứng yên vẫn đổi ngay.
+3. Giữ phím bị khựng: ô 1 sang ô 2 mất ~190 ms, sau đó ~140 ms. Làm cho đều, mà bấm một cái vẫn chỉ đi 1 ô.
+4. Điện thoại: canvas phải dùng hết chỗ có được (bỏ lề thừa), và nét trên màn lớn/retina: đặt kích thước thật theo devicePixelRatio rồi setTransform để hinh.js vẫn vẽ theo toạ độ 720x576. Báo lại nếu hinh.js có chỗ nào dựa vào canvas.width/height khiến việc này làm hỏng hình.
+Chạy lại node kiem_tra.mjs và báo kết quả.

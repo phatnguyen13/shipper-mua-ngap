@@ -1,0 +1,17 @@
+Tôi đã sửa xong màn 1 trong `man.js`. Màn 2 và 3 giữ nguyên.
+
+**Số dư sau 3 giây đứng nhìn (bước 190ms, theo script giải):**
+
+| Màn | Dư | Đường ngắn nhất khi không có nước / đường giải khi có nước |
+|---|---|---|
+| 1 | **11,4 giây** (trước là khoảng 18,4) | 38 / 40 bước |
+| 2 | 8,4 giây | 41 / 49 bước |
+| 3 | 4,7 giây | 43 / 45 bước |
+
+**Thay đổi ở màn 1:**
+- **Chỗ phải chọn đường:** khúc (11,6)–(11,7) nằm trên đường ngắn nhất giờ ngập ở giây thứ 4. Ai cứ đi thẳng theo đường đó sẽ không qua kịp và phải đi đường vòng.
+- **Các đợt ngập sau:** tôi cho dâng nhanh hơn, đợt cuối từ giây 26 xuống giây 19,5.
+
+`node kiem_tra.mjs` đạt: qua hết 3 màn, 124 bước, thua 0 lần, nên bẫy không làm bot kẹt. Script giải không báo lỗi bản đồ ở màn nào.
+
+**Khi chơi thử nên để ý:** theo tốc độ 150ms trong `game.js` lúc tôi đọc, người giữ phím chạy thẳng ngay từ đầu vẫn dính nước, nhưng chỉ sát nút. Game báo trước 2 giây nên chỗ đó bắt đầu nháy từ giây thứ 2. Nếu code đổi tốc độ bước hoặc thời gian báo trước thì cần chạy lại script giải.

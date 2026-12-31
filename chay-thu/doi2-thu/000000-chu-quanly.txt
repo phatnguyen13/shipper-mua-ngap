@@ -1,0 +1,10 @@
+Làm giùm mình một game web tên "Shipper Mùa Ngập".
+- Ông shipper chạy xe máy giao hàng ở Sài Gòn lúc trời mưa, nhìn từ trên xuống, đi từng ô bằng phím mũi tên, trên điện thoại thì vuốt.
+- Mỗi màn: chạy tới lấy hàng, rồi chở qua cho khách. Nước dâng lên dần, chạy vô chỗ ngập là chết máy, thua màn đó. Phải tính đường trước mới kịp.
+- Ba màn, màn sau khó hơn màn trước, màn nào cũng phải qua được. Xong màn thì tự qua màn kế. Thua thì nhấn Enter chơi lại màn đó.
+- Phải đẹp, nhìn vô là biết Sài Gòn mùa mưa: nhà cửa, đường, mưa rơi, ông shipper có nón bảo hiểm với thùng hàng. Chạy phải mượt, có chuyển động.
+- Mở index.html là chơi được liền, nhấn Enter để bắt đầu. Không xài thư viện, không tải gì trên mạng.
+- Để máy chơi thử được, phải có window.game với hai hàm:
+  banDo() trả về mảng các dòng chữ của màn đang chơi: '#' là chỗ không đi được, '.' là đường, '~' là đường đang ngập, 'H' là chỗ lấy hàng, 'K' là khách.
+  trangThai() trả về { man: 1 tới 3, x, y, coHang, thang, thua }. x là cột, y là dòng, tính từ 0. thang chỉ true khi xong cả ba màn.
+- Kiểm tra bằng lệnh `node kiem_tra.mjs`. Không được sửa file đó.

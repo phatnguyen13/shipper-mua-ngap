@@ -1,0 +1,12 @@
+Mình đã sửa lỗi kẹt: giờ hết đường giao hàng là thua. Chỉ `game.js` thay đổi.
+
+**Cách làm:** mỗi khi có ô mới ngập, và ngay sau khi lấy hàng, game tìm đường lại đúng như bạn mô tả. Đang chạy giữa hai ô thì tính từ ô sắp tới, vì xe không quay đầu giữa chừng được. Nếu chính ô đó ngập thì vẫn theo luật chết máy cũ.
+
+**Đã thử:**
+- **Đúng trường hợp bạn nêu:** đứng yên ở màn 1 thì thua sau 21,5 giây. Nhấn Enter là chơi lại màn 1, nước trở về như đầu.
+- **1.500 ván chơi ngẫu nhiên trong môi trường giả lập:** có 25 lần thua vì kẹt. Không lần nào thua oan, cũng không lúc nào kẹt mà chưa thua.
+- **`node kiem_tra.mjs`:** ĐẠT, qua hết 3 màn, 109 bước, thua 0 lần.
+
+**Cần bạn báo bên hình:** thua vì kẹt đường hiện vẫn hiện "CHẾT MÁY! Nước vô bô rồi, dắt bộ thôi…", xe cũng vẽ kiểu bốc khói trong vũng nước dù chưa chạm nước. Người chơi dễ tưởng game xử sai.
+
+Muốn hiện đúng lý do thì mình có thể cho `game.js` gửi thêm `lyDo: 'ket'` hoặc `'chetmay'` cho `Hinh.ve`, rồi người giữ `hinh.js` đổi chữ và hình theo đó. Mình chưa thêm và không đụng `hinh.js`.

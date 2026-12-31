@@ -1,0 +1,18 @@
+Tôi viết xong `index.html` và `game.js` (phần luật chơi và điều khiển), nhưng **game chưa chơi được vì lúc tôi kiểm tra thì chưa có `hinh.js`**. Tôi không đụng tới `man.js`, `hinh.js` hay `kiem_tra.mjs`.
+
+**Đã thử** trong thư mục tạm, với `man.js` thật và `hinh.js` giả không vẽ gì:
+- `node kiem_tra.mjs`: **ĐẠT**, qua hết 3 màn, 84 bước, thua 0 lần.
+- Thử riêng trên khung điện thoại: chạm để bắt đầu, vuốt, bấm và giữ phím mũi tên, đứng chờ tới khi ngập thì thua, Enter chơi lại màn 1. Tất cả đúng như mong đợi và không có lỗi trang.
+
+**Chưa thử:**
+- Hình ảnh thật, độ mượt khi nhìn bằng mắt.
+- Chuyển động khi ráp với `hinh.js`. Khi file đó có rồi, cần chạy lại `node kiem_tra.mjs` ngay trong thư mục game.
+- Thua rồi chơi lại ở màn 2 và 3.
+- Độ khó với người chơi thật. Bot luôn đi đường ngắn nhất và phản ứng nhanh, nên nó qua được chưa nói lên là người chơi thấy vừa sức.
+
+`kiem_tra.mjs` không đòi gì khác với mô tả.
+
+**Cách điều khiển tôi tự chọn, muốn đổi thì nói:**
+- Bấm một cái đi 1 ô. Giữ phím quá khoảng 0,18 giây thì chạy liên tục.
+- Vuốt đi 1 ô, để nguyên ngón tay thì chạy tiếp.
+- Ở màn hình thua hoặc thắng, phải chờ 0,4 giây thì chạm mới ăn, để khỏi lỡ tay bỏ qua.

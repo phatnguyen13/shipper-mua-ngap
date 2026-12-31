@@ -1,0 +1,21 @@
+Đã sửa xong trong `hinh.js`. Quét lại cả 3 màn, không còn mốc nào nhãn "LẤY HÀNG" hay "GIAO ĐÂY" đè lên số đếm ngược.
+
+**Cách sửa:** nhãn không còn bị bó vào 8 vị trí quanh điểm đến. Giờ nó tìm chỗ gần điểm đến nhất mà không chạm ô nào đang có số, ưu tiên phía trên. Mũi tên cũng né số. Nếu nhãn phải nằm xa thì có dây trắng nối về điểm đến, miễn dây không cắt qua số. Cỡ chữ vẫn là 26px.
+
+**Kết quả quét** (mỗi 0,05 giây, từ đầu màn đến sau đợt ngập cuối, mỗi mốc thử mũi tên ở hai vị trí nhún):
+
+| Màn | Lấy hàng | Số khung hình đã quét | Nhãn đè số | Mũi tên đè số |
+|---|---|---|---|---|
+| 1 | trước | 1842 | 0 | 0 |
+| 1 | sau | 1842 | 0 | 0 |
+| 2 | trước | 1242 | 0 | 0 |
+| 2 | sau | 1242 | 0 | 0 |
+| 3 | trước | 882 | 0 | 0 |
+| 3 | sau | 882 | 0 | 0 |
+
+Khung hình nào cũng có đủ nhãn và mũi tên, và trang không báo lỗi. `node kiem_tra.mjs`: **ĐẠT**, qua hết 3 màn, 86 bước, thua 0 lần.
+
+**Phần mình chưa kiểm, bạn nên chơi thử để xem:**
+- Mình chưa xem hình bằng mắt. Nhãn có thể nhảy sang chỗ khác khi một ô hiện số hết đếm, và có lúc nằm hơi xa điểm đến.
+- Phép quét chỉ so nhãn và mũi tên với số. Dây nối được code tự tránh số nhưng không nằm trong phép quét.
+- Việc nhãn có che ông shipper hay không thì mình không kiểm.

@@ -1,0 +1,12 @@
+Sửa index.html và game.js (thư mục …/doi3/game). Người chơi thử báo lỗi. Cùng lúc ve đang sửa hinh.js, man đang sửa man.js; không đụng hai file đó.
+
+1. NẶNG: đứng yên thì kẹt mãi, không thua (ô xuất phát không ngập, đường tới H bị cắt). Sửa: mỗi khi nước dâng, BFS trên bản đồ hiện tại (ô không phải '#' và '~') từ chỗ shipper: chưa có hàng thì phải còn đường tới H rồi từ H tới K; có hàng rồi thì tới K. Hết đường là thua, Enter/chạm chơi lại màn đó.
+2. NẶNG: một cái vuốt đi 1-4 ô, vì capNhat() đi tiếp theo cham?.huong khi ngón chưa nhấc. Sửa: một cái vuốt = đúng 1 ô; chỉ chạy liên tục khi vuốt xong còn giữ lâu hơn khoảng 400ms.
+3. NHẸ: bấm một phím 4 lần thật nhanh chỉ đi 2 ô. Mỗi lần bấm phải được tính (xếp hàng các bước, gặp tường thì bỏ, đổi màn/thua thì xóa hàng đợi). Giữ phím vẫn chạy liên tục.
+4. Điện thoại cầm dọc: thêm dòng gợi ý ngắn trong index.html, ngoài canvas, "Xoay ngang điện thoại để nhìn rõ hơn" (chỉ hiện khi màn dọc trên thiết bị cảm ứng). Canvas vẫn chiếm hết bề ngang.
+
+PHẦN RÁP MỚI với hinh.js (ve được giao y như vầy), thêm vào s:
+  s.lyDo: 'ngap' | 'ketDuong' | null (lý do thua)
+  s.tiLe: bề rộng canvas hiển thị tính theo CSS px chia cho 800 (cập nhật khi xoay/đổi cỡ)
+
+Chạy lại `node kiem_tra.mjs` (không sửa file đó), tự thử các lỗi trên, rồi báo ngắn gọn.

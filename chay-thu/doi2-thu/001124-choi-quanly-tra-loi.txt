@@ -1,0 +1,50 @@
+**Tôi rút lại hai lỗi nặng trong bản báo cáo nháp: `man.js` không hỏng.** File hiện tại trùng md5 với lúc tôi bắt đầu (`f6a71f53…`, sửa lần cuối 03:37:06). Một số kết quả giữa chừng cho thấy một bản khác của màn 3; tôi không giải thích được, nên đã bỏ các số đó. Kiểm lại trong game trên file thật:
+
+- **Đường mẫu màn 3** (chờ 3 s, 0,35 s/ô): **thắng**.
+- **Đường ngắn nhất không nhìn nước** `RRRRRRRRRRUUUUULLLLLLLLLLUUUUL`: **chết ở bước 2**, ô (2,10), ở cả ba nhịp 0,15, 0,25 và 0,35 s/ô.
+
+Hai lượt này tôi bỏ màn 1 và 2 trong bộ nhớ trình duyệt để vào thẳng màn 3. Tôi không sửa file nào trong thư mục game.
+
+## Lỗi (không thấy lỗi nào chặn chơi)
+
+| # | Mức | File | Lỗi và cách làm lại |
+|---|---|---|---|
+| 1 | Vừa | `index.html`, `hinh.js` | Điện thoại 390×844 cầm dọc: game cao 312 px, ô 26 px, số đếm ngược khoảng 4,9 px, nhãn "GIAO ĐÂY" 5,4 px. Màn 320 px còn khoảng 4 px. |
+| 2 | Nhẹ đến vừa | `man.js` | Ba màn đặt nhà y hệt nhau, nên cảnh lặp lại. |
+| 3 | Nhẹ | `game.js` | Qua màn là đồng hồ nước chạy ngay, không có lúc nhìn bản đồ để tính đường (đọc từ code). |
+| 4 | Nhẹ | `game.js` | Bấm nhanh bị mất phím: 6 cái cách nhau 50 ms chỉ đi 3 ô, cách 100 ms đi 5 ô. Game chỉ nhớ được một lệnh chờ. |
+| 5 | Nhẹ | `game.js` | Bắt đầu giữ phím thì khựng một chút: ô đầu sang ô hai mất khoảng 190 ms, các ô sau khoảng 140 ms. |
+| 6 | Nhẹ | `index.html` | Khung vẽ cố định 720×576 rồi phóng to, có thể mờ trên màn lớn (suy từ kích thước, chưa nhìn). |
+
+## `node kiem_tra.mjs`
+Mã thoát 0. Tôi lược các dòng vẽ bản đồ:
+```
+màn 1: 15 x 11
+màn 2: 15 x 11
+màn 3: 15 x 11
+ĐẠT: qua hết 3 màn, 86 bước, thua 0 lần
+```
+
+## Độ khó
+Thời gian được chần chừ trước khi xuất phát, tính từ `man.js`:
+
+| Màn | 0,35 s/ô | 0,7 s/ô | 1 s/ô | Nhận xét |
+|---|---|---|---|---|
+| 1 | 44 s | 44 s | 44 s | rất dễ |
+| 2 | 12 s | 2,5 s | không qua được | vừa |
+| 3 | 6,8 s | gần như 0 | không qua được | khó, nhưng theo tôi không quá gắt |
+
+Chưa có người thật chơi thử, nên nhận xét là ước đoán của tôi.
+
+## Đã thử, chạy đúng
+- `man.js`: 3 màn, mỗi màn 11 dòng × 15, một H một K, `ngap` chỉ rơi vào ô đường.
+- Thua ở màn 2 rồi Enter: chơi lại đúng màn 2. Ở màn 1, chạm để chơi lại được.
+- Vuốt bốn hướng, vuốt rồi giữ, chạm để bắt đầu (giả lập).
+- Khoảng 60 khung hình/giây trên trình duyệt không màn hình, kể cả khi làm CPU chậm 4 lần. Không lỗi console, chỉ nạp file trong máy.
+
+## Chưa thử được
+- **Chưa nhìn ảnh nào**, vì tôi không có công cụ mở ảnh. Đẹp không, ra Sài Gòn không, dấu tiếng Việt, cảnh báo ngập có nổi không đều cần người xem.
+- Màu trung bình của đường (78,83,94) và nước (88,113,112) khá gần nhau. Sóng và bọt có thể đủ để phân biệt, nhưng nên nhìn kỹ chỗ này.
+- Ảnh ở `g/qa_s56/*.png`. **Đừng tin tên các ảnh từ `10` đến `17`**: kịch bản chụp bị lệch nhịp, ảnh ghi "m3" thật ra là màn 2.
+- Thua rồi Enter ở **màn 3**: chưa xác nhận chắc trong game. Đọc code thì nó nạp lại đúng màn đang chơi.
+- Điện thoại thật, Safari, Firefox, Enter hoặc chạm ở màn hình thắng.

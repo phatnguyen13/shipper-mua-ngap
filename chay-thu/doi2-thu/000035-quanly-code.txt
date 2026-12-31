@@ -1,0 +1,38 @@
+Làm game web "Shipper Mùa Ngập", phần LUẬT CHƠI + ĐIỀU KHIỂN. Thư mục: …/doi2/game
+Bạn viết index.html và game.js. Người khác đang viết cùng lúc hinh.js (vẽ) và man.js (bản đồ), đừng viết hay sửa hai file đó.
+Đọc kiem_tra.mjs trước (KHÔNG được sửa). Nếu nó đòi khác với mô tả dưới đây thì làm theo nó và báo lại rõ chỗ khác.
+
+YÊU CẦU CỦA CHỦ
+- Shipper chạy xe máy ở Sài Gòn lúc mưa, nhìn từ trên xuống, đi từng ô bằng phím mũi tên, điện thoại thì vuốt.
+- Mỗi màn: chạy tới lấy hàng (H), rồi chở qua cho khách (K). Nước dâng dần, chạy vô ô ngập (hoặc nước ngập ngay ô đang đứng) là chết máy, thua màn.
+- Ba màn, khó dần. Xong màn tự qua màn kế. Thua thì nhấn Enter chơi lại đúng màn đó.
+- Mở index.html (file://) là chơi được, Enter để bắt đầu. Không thư viện, không tải gì trên mạng.
+- window.game có: banDo() trả mảng chuỗi của màn đang chơi ('#' không đi được, '.' đường, '~' đường đang ngập, 'H' lấy hàng, 'K' khách); trangThai() trả {man:1..3, x, y, coHang, thang, thua}. x là cột, y là dòng, từ 0. thang chỉ true khi xong cả ba màn.
+
+CHỖ RÁP (làm đúng y)
+index.html nạp script thường (không module) theo thứ tự: man.js, hinh.js, game.js. Một <canvas>, co giãn vừa màn hình điện thoại lẫn máy tính, giữ tỉ lệ; chặn cuộn trang khi vuốt/bấm mũi tên.
+
+man.js cho: window.MAN = [ 3 phần tử {
+  ten: "tên màn",
+  ban: [11 chuỗi, mỗi chuỗi 15 ký tự, chỉ gồm '#' '.' '~' 'H' 'K'],  // trạng thái lúc đầu
+  xuatPhat: {x,y},
+  ngap: [ {t: giây kể từ lúc bắt đầu màn, o: [[x,y], ...]}, ... ]  // tới giây t thì các ô đó thành '~', xếp theo t tăng dần
+} ]
+H và K vẫn hiện trong banDo() cho tới khi bị ngập; lấy hàng rồi thì ô H thành '.'. Ô H hay K bị ngập thành '~'. Chạy vào '#' hoặc ra ngoài bản đồ thì đứng yên.
+
+hinh.js cho: window.HINH = { CO: 48, veCanh(ctx, s) }. Canvas rộng 15*48=720, cao 48 (thanh thông tin trên cùng) + 11*48=528, tổng 576. hinh.js vẽ TOÀN BỘ: bản đồ, xe, mưa, hiệu ứng, thanh thông tin, màn mở đầu/thua/qua màn/thắng. game.js chỉ gọi veCanh mỗi khung hình (requestAnimationFrame) với:
+s = {
+  ban: string[] hiện tại (giống banDo()),
+  man: 1..3, ten: tên màn,
+  t: giây kể từ lúc bắt đầu màn,
+  xe: {x, y (số thực theo ô, đã nội suy cho mượt, KHÔNG tính thanh trên), huong: 'len'|'xuong'|'trai'|'phai', dangChay: bool},
+  coHang: bool,
+  trangThai: 'cho'|'choi'|'xongman'|'thua'|'thang',
+  tTrangThai: giây kể từ khi vào trạng thái đó,
+  sapNgap: [{x,y,con: số giây còn lại}]  // mọi ô chưa ngập mà sẽ ngập
+}
+
+ĐIỀU KHIỂN
+- Bấm phím khi xe đang đứng yên thì x,y trong trangThai() đổi ngay; hình trượt theo khoảng 0,14 giây mỗi ô. Bấm lúc đang trượt thì nhớ 1 lệnh. Giữ phím thì chạy liên tục.
+- Đồng hồ ngập chỉ chạy khi 'choi'.
+- 'xongman' khoảng 1,5 giây rồi tự qua màn. Enter: bắt đầu (từ 'cho'), chơi lại màn (từ 'thua'), chơi lại từ đầu (từ 'thang'). Trên điện thoại chạm vào màn hình làm thay Enter.

@@ -1,0 +1,19 @@
+Xong `index.html` và `game.js`. Với đủ file thật (`man.js`, `hinh.js`), `node kiem_tra.mjs` báo **ĐẠT: qua hết 3 màn, 109 bước, thua 0 lần**. Kiểm tra không đòi gì trái với yêu cầu, và mình không sửa file đó hay file của người khác.
+
+**Cách chơi**
+- Mũi tên đi từng ô, giữ phím thì chạy tiếp, nhớ được 1 lệnh bấm sớm.
+- Trên điện thoại, vuốt là đi ngay; giữ tay thì chạy tiếp, kéo sang hướng khác thì rẽ. Chạm màn hình thay cho Enter.
+- Đang chạy vô ô ngập thì chết máy khi tới mép nước (nửa ô). Đã rời một ô rồi thì ô đó ngập cũng không sao.
+- Chuyển tab hoặc máy khựng thì nước không nhảy vọt.
+
+**Đã thử thêm** bằng bản giả của `man.js` và `hinh.js`, để ngoài dự án, trên trình duyệt giả lập điện thoại:
+- Chạm, vuốt, vuốt giữ, giữ phím và bấm nhanh hai lần đều chạy.
+- Đứng ở ô bị ngập thì thua, Enter chơi lại được màn 1.
+- Khựng 3 giây thì đồng hồ màn chỉ tăng 0,22 giây.
+
+**Chưa kiểm được**
+- **Hình:** mình chưa xem hình của `hinh.js`, nên chưa biết đã đẹp và đúng chất Sài Gòn mùa mưa chưa.
+- **Điện thoại thật:** chưa thử, cảm giác vuốt cần bạn thử tay.
+- **Độ khó:** máy chơi thử đi đường ngắn nhất và không thua lần nào. Người chơi thật có thấy kịp hay quá gắt thì phải chơi mới biết.
+
+Nếu cầm điện thoại dọc thì khung game khá nhỏ (390×312 trên màn 390×844), xoay ngang sẽ dễ nhìn hơn.

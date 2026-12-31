@@ -1,0 +1,17 @@
+Mình viết xong `man.js` với ba màn: Hẻm Bùi Viện, Nguyễn Hữu Cảnh và Thảo Điền. `node kiem_tra.mjs` chạy trên bộ file thật (đã có `hinh.js`) báo **ĐẠT: qua hết 3 màn, 109 bước, thua 0 lần**.
+
+Số liệu dưới đây là từ script BFS có tính giờ ngập, tính theo giây kể từ lúc màn bắt đầu:
+
+| Màn | Đường tối ưu (0.14 s/ô) | Chờ tối đa ở 0.14 s/ô | Chờ tối đa ở 0.25 s/ô | Đi thẳng đường ngắn nhất, không để ý nước |
+|---|---|---|---|---|
+| 1 | 36 bước, 5.04 s | 20.9 s | 20.5 s | kịp nếu chờ không quá 6.8 s (0.14 s/ô) |
+| 2 | 37 bước, 5.18 s | 7.5 s | 7.5 s | luôn chết |
+| 3 | 36 bước, 5.04 s | 5.4 s | 4.75 s | ở 0.14 s/ô phải xuất phát trong 0.9 s; từ 0.2 s/ô trở lên là chết |
+
+- **Thời gian dư:** tính bằng (chờ tối đa + thời gian đi) / thời gian đi, ba màn được khoảng 5 lần, 2.4 lần và 2.1 lần. Cả ba đạt mức gợi ý, màn 2 rộng tay hơn "khoảng gấp 2" một chút.
+- **Đi chậm:** nếu xuất phát ngay, chậm nhất vẫn qua được là 0.7 s/ô ở màn 2 và 0.52 s/ô ở màn 3. Ở 0.3 s/ô, màn 3 chỉ còn được chờ 3.1 s, nên đây là màn dễ gây khó nhất trên điện thoại.
+- **Độ khó:** ba màn dài gần bằng nhau, màn sau khó hơn là do nước cắt đường sớm và nhiều hơn (28, 45, 58 ô ngập).
+
+Các số này do máy tính ra. **Chưa có người thật nào chơi hay vuốt thử trên điện thoại**, nên bạn hoặc ai trong đội nên chơi màn 3 vài lần. Nếu thấy gắt quá thì mình giãn lịch nước ra.
+
+Script kiểm nằm ngoài thư mục game: `…/kiem_man/kiem.js`, chạy bằng `node kiem.js <đường dẫn đầy đủ tới man.js>`. Trong thư mục game mình chỉ ghi `man.js`.

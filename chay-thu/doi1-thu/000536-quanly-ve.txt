@@ -1,0 +1,6 @@
+Thư mục …/doi1/game. Chỉ sửa hinh.js.
+game.js giờ có thêm kiểu thua "hết đường": nước vây kín, không còn tới được chỗ lấy hàng hoặc khách, dù xe chưa chạm nước. Người code đang thêm s.lyDo = 'ket' | 'chetmay' (null khi không thua).
+- 'chetmay': giữ như hiện tại.
+- 'ket': đổi chữ cho đúng (ví dụ "HẾT ĐƯỜNG! Nước vây kín, không giao được nữa"), xe đứng yên không bốc khói, không nằm trong vũng nước, người chơi nhìn ra là đường đã bị cắt. Vẫn ghi "Nhấn Enter hoặc chạm để chơi lại".
+Thêm một việc: cầm điện thoại dọc thì khung 720x576 chỉ còn cỡ 390x312. Tăng cỡ chữ HUD và các màn chữ cho đọc được ở cỡ đó, không để đè hay tràn.
+Chạy `node kiem_tra.mjs` rồi báo.

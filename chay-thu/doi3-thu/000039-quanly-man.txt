@@ -1,0 +1,19 @@
+Dự án: game web "Shipper Mùa Ngập", thư mục …/doi3/game
+Bạn viết man.js (3 bản đồ). Người khác viết index.html, game.js (luật) và hinh.js (hình) cùng lúc. Bạn không thấy bài của họ, nên làm đúng phần ráp. Chỉ viết man.js.
+
+YÊU CẦU CỦA CHỦ: shipper chạy xe máy ở Sài Gòn lúc mưa, đi từng ô. Mỗi màn chạy tới lấy hàng rồi chở cho khách. Nước dâng dần, chạy vô chỗ ngập là thua. Phải tính đường trước mới kịp. 3 màn, màn sau khó hơn màn trước, màn nào cũng phải qua được. Kiểm tra bằng `node kiem_tra.mjs`: đọc nó trước, theo đúng những gì nó đòi, KHÔNG sửa. Mâu thuẫn với phần dưới thì báo mình.
+
+PHẦN RÁP
+Script thường (không module): window.MAN = [man1, man2, man3], mỗi phần tử:
+  { ten: "tên màn (tiếng Việt, địa danh Sài Gòn)", ban: [14 chuỗi, mỗi chuỗi đúng 20 ký tự], xuatPhat: {x, y}, ngap: [ {t: ms từ lúc màn bắt đầu, o: [[x,y], ...]} ] (t tăng dần) }
+  Ký tự: '#' nhà/không đi được, '.' đường, '~' ngập sẵn, 'H' lấy hàng (đúng 1), 'K' khách (đúng 1). x là cột, y là dòng, từ 0.
+  Viền ngoài toàn '#' (dòng 0 bị thanh thông tin che).
+  Ô H, K, xuất phát không bao giờ nằm trong ngap. Ô ngap phải là ô '.'.
+
+LUẬT (game.js làm): mỗi ô đi 150ms; đồng hồ chạy từ lúc vào màn; bước vô ô ngập hoặc nước dâng tới ô đang đứng là thua; game báo trước 2 giây ô sắp ngập.
+
+THIẾT KẾ
+- Phố xá kiểu Sài Gòn: hẻm, đường lớn, khối nhà, nhiều đường vòng để phải chọn.
+- Phải tính đường: đường ngắn nhất hoặc đường dễ thấy nhất có chỗ sẽ ngập sớm, chọn sai hay lề mề là kẹt. Đừng ngập kiểu chặn mọi đường ngay.
+- Người thật phải kịp: tính cả thời gian nhìn bản đồ lúc đầu (ít nhất khoảng 3 giây trước đợt ngập có ảnh hưởng). Thời gian dư so với lời giải tối ưu: màn 1 thoải mái, màn 2 vừa, màn 3 gắt nhưng vẫn dư ít nhất vài giây.
+- Viết script giải (BFS có tính thời gian ngập, để ở thư mục tạm khác) chứng minh cả 3 màn qua được kể cả khi người chơi đứng yên 3 giây đầu và mỗi bước 190ms. Báo số bước và thời gian dư từng màn.

@@ -1,0 +1,7 @@
+Sửa hinh.js trong …/doi2/game (chỉ file này; người khác đang sửa index.html + game.js cùng lúc).
+1. Điện thoại dọc 390x844: canvas 720x576 bị thu còn khoảng 390x312, số đếm ngược còn ~4,9px, nhãn "GIAO ĐÂY" ~5,4px. Phóng to các chữ và số quan trọng (đếm ngược ô ngập, nhãn lấy/giao hàng, thanh thông tin, màn mở đầu/thua/thắng) để đọc được ở cỡ đó và ở màn 320px, không đè nhau.
+2. Màu trung bình của đường (78,83,94) và nước ngập (88,113,112) khá gần nhau. Làm nước khác hẳn, nhìn lướt là biết.
+3. Ba màn đặt nhà y hệt nhau nên cảnh lặp. Theo s.man, đổi màu mái, bảng hiệu, cây, không khí (vd màn 2 phố lớn chiều mưa, màn 3 tối, ngập nặng). Không đổi ô nào đi được.
+4. game.js sẽ đưa thêm s.choNuoc = số giây còn lại trước khi nước bắt đầu dâng (tối đa 3, 0 khi đã chạy; có thể chưa có thì coi là 0). Khi > 0, vẽ đếm ngược "Xem đường! Nước lên sau 3…" không che bản đồ.
+5. game.js sẽ phóng canvas theo devicePixelRatio bằng setTransform: đừng dựa vào ctx.canvas.width/height, dùng 720x576.
+Nếu bạn có công cụ mở được ảnh thì chụp các màn hình (dọc 390px và máy tính) và tự nhìn; không có thì nói rõ là chưa nhìn.

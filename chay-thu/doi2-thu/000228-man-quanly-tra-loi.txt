@@ -1,0 +1,18 @@
+Màn 3 đạt cả hai yêu cầu. So với bản tôi lưu trước khi sửa, `man.js` chỉ khác một chỗ: **ô (2,3) trên đường tắt dòng 3 ngập ở giây 3** thay vì giây 15.
+
+- **Đi đường ngắn nhất mà không để ý nước (29 bước):** thua. Phép thử mọi đường ngắn nhất ở 0,14–0,35 giây/ô, chờ đầu màn 0–3 giây, không có trường hợp nào sống.
+- **Đi đúng đường (31 bước):** qua được. Lời giải cho cả 0,14 / 0,2 / 0,3 / 0,35 giây/ô: `UUURRRRRRRRRRUUUUUUULLLLLLLLLLD`
+- **`node kiem_tra.mjs`:** ĐẠT, qua hết 3 màn, 86 bước, thua 0 lần.
+
+Thời gian dư sau khi đã chờ 3 giây đầu, theo lần chạy mới nhất:
+
+| Giây/ô | Dư |
+|---|---|
+| 0,14 | 8,95 giây |
+| 0,2 | 6,75 giây |
+| 0,3 | 4,00 giây |
+| 0,35 | 3,25 giây |
+
+**Số liệu giữa các lần chạy có lệch:** bảng trên khác bản báo trước tối đa 0,3 giây, số bước của bot và của `kiem_tra.mjs` cũng đổi. `man.js` còn có giờ sửa và dung lượng khác với lúc tôi xem trước đó. Tôi chưa rõ nguyên nhân. Nếu có người khác cùng ghi file này thì bạn nên kiểm tra lại.
+
+**Giới hạn:** yêu cầu "đi đường ngắn nhất thì thua" đã đạt, nhưng người chơi thấy ô ngập rồi quay đầu vẫn có thể qua màn.

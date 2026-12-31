@@ -1,0 +1,25 @@
+Game **Shipper Mùa Ngập** xong rồi, mở `index.html` và nhấn Enter là chơi. `node kiem_tra.mjs` báo **ĐẠT**: qua hết 3 màn, 110 bước, thua 0 lần, không có lỗi. Mình không sửa file kiểm tra.
+
+**Trong game có:**
+- Hẻm phố nhìn từ trên xuống với mái tôn, mái ngói, sân thượng có bồn nước, bảng hiệu phở, cơm tấm, dây điện.
+- Mưa, chớp, đường ướt phản chiếu đèn, nước gợn sóng có rác trôi.
+- Ông shipper đội nón bảo hiểm, chở thùng hàng, có đèn pha và nước bắn khi chạy.
+- Đồng hồ nước chỉ chạy từ bước đầu tiên, nên người chơi được nhìn bản đồ và tính đường trước. Ô sắp ngập sẽ nhấp nháy báo trước vài giây.
+- Trên điện thoại cầm dọc, bản đồ màn tự xoay cho vừa. Vuốt để chạy, chạm để bắt đầu hoặc chơi lại.
+
+**Độ khó** (chạy chậm hơn mức này là không còn đường thắng):
+
+| Màn | Chậm nhất cho phép | Cứ đi đường ngắn nhất |
+|---|---|---|
+| 1. Hẻm Bình Thạnh | khoảng 0,92 giây/ô | |
+| 2. Kênh Tẻ, Quận 4 | khoảng 0,69 giây/ô | chết, phải đi vòng |
+| 3. Nguyễn Hữu Cảnh | khoảng 0,50 giây/ô | chết, phải đi vòng |
+
+Mình cũng cho máy chơi ở nhịp chậm hơn bot (0,75, 0,55 và 0,42 giây/ô), trên màn hình máy tính và điện thoại giả lập. Cả hai đều qua đủ 3 màn, và thua rồi chơi lại được.
+
+**Bạn nên tự thử:**
+- **Hình ảnh:** mình có chụp màn hình nhưng chưa xem được ảnh, nên chưa dám chắc là đẹp hay chữ không đè nhau.
+- **Cảm giác chơi:** máy đi theo đường đã tính sẵn, còn người mới có thể thua vài lần ở màn 2 và 3. Nếu gắt quá thì tăng `nhip` của màn đó trong `man.js` (ví dụ 1.2 là nước dâng chậm hơn 20%).
+- **Điện thoại thật:** mình mới thử bằng giả lập.
+
+**File:** game gồm `index.html`, `game.js` và `man.js`. `do_man.js` chỉ để đo độ khó (`node do_man.js`), xóa đi cũng không ảnh hưởng game.
